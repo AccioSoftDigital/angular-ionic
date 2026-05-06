@@ -1,0 +1,349 @@
+/* =============================================================
+   ARCHIVO: src/app/pages/herramientas/herramientas.component.css
+   Estilos de la página de herramientas.
+   Tema: claro y profesional — coherente con manual y ejercicios.
+   Color de acento: naranja (#f97316) para diferenciarse visualmente.
+   ============================================================= */
+
+:host {
+  display: block;
+  background: #f8fafc;
+  min-height: 100vh;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+/* ── Cabecera ────────────────────────────────────────────────── */
+.herramientas__header {
+  background: linear-gradient(135deg, #ea580c 0%, #f97316 50%, #fb923c 100%);
+  padding: 3rem 2rem 2rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.herramientas__header-top { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+
+.herramientas__badge {
+  background: rgba(255,255,255,0.2); color: white;
+  border: 1px solid rgba(255,255,255,0.3);
+  padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 600;
+}
+
+.herramientas__version { font-size: 0.8rem; color: rgba(255,255,255,0.7); }
+
+.herramientas__titulo {
+  font-size: 2rem; font-weight: 800; color: white;
+  margin: 0 0 0.75rem; letter-spacing: -0.03em;
+}
+
+.herramientas__descripcion {
+  font-size: 1rem; color: rgba(255,255,255,0.9);
+  margin: 0 0 1.5rem; max-width: 700px; line-height: 1.6;
+}
+
+.herramientas__descripcion code {
+  background: rgba(255,255,255,0.2); color: white;
+  padding: 2px 6px; border-radius: 4px;
+  font-family: 'Cascadia Code', monospace;
+}
+
+.herramientas__stats { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+
+.herramientas__stat {
+  display: flex; align-items: center; gap: 0.5rem;
+  background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25);
+  padding: 0.5rem 1rem; border-radius: 8px;
+  font-size: 0.875rem; color: white; font-weight: 500;
+}
+
+/* ── Layout ──────────────────────────────────────────────────── */
+.herramientas__layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  min-height: calc(100vh - 220px);
+}
+
+/* ── Índice lateral ──────────────────────────────────────────── */
+.herramientas__indice {
+  background: #ffffff; border-right: 1px solid #e2e8f0;
+  padding: 1.5rem 0; position: sticky; top: 64px;
+  height: calc(100vh - 64px); overflow-y: auto;
+}
+
+.herramientas__indice-titulo {
+  font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.1em; color: #94a3b8; padding: 0 1.25rem 0.75rem; margin: 0;
+}
+
+.herramientas__indice-item {
+  display: flex; align-items: center; gap: 0.75rem;
+  width: 100%; padding: 0.55rem 1.25rem; background: none; border: none;
+  cursor: pointer; text-align: left; color: #475569; font-size: 0.84rem;
+  transition: all 0.15s ease; border-left: 3px solid transparent; font-family: inherit;
+}
+
+.herramientas__indice-item:hover { color: #ea580c; background: #fff7ed; }
+.herramientas__indice-item--activo { color: #ea580c; background: #fff7ed; border-left-color: #f97316; font-weight: 600; }
+.herramientas__indice-icono { font-size: 1rem; flex-shrink: 0; }
+.herramientas__indice-texto { line-height: 1.3; }
+
+/* ── Contenido ───────────────────────────────────────────────── */
+.herramientas__contenido { padding: 2.5rem 3rem; max-width: 860px; }
+
+/* ── Sección ─────────────────────────────────────────────────── */
+.seccion { animation: fadeIn 0.3s ease; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.seccion__cabecera {
+  display: flex; align-items: flex-start; gap: 1rem;
+  margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 2px solid #e2e8f0;
+}
+
+.seccion__icono     { font-size: 2.5rem; line-height: 1; flex-shrink: 0; }
+.seccion__titulo    { font-size: 1.75rem; font-weight: 800; color: #0f172a; margin: 0 0 0.25rem; letter-spacing: -0.02em; }
+.seccion__subtitulo { font-size: 0.95rem; color: #64748b; margin: 0; }
+
+.seccion__intro {
+  background: #fff7ed; border-left: 4px solid #f97316;
+  padding: 1rem 1.25rem; border-radius: 0 8px 8px 0;
+  margin-bottom: 2rem; font-size: 0.95rem; line-height: 1.7; color: #7c2d12;
+}
+.seccion__intro p { margin: 0; }
+.seccion__intro code {
+  background: rgba(249,115,22,0.15); color: #c2410c;
+  padding: 1px 5px; border-radius: 3px; font-family: 'Cascadia Code', monospace;
+}
+
+.seccion__h3 {
+  font-size: 1.05rem; font-weight: 700; color: #ea580c;
+  margin: 2rem 0 0.75rem; display: flex; align-items: center; gap: 0.5rem;
+}
+.seccion__h3::before {
+  content: ''; display: inline-block; width: 4px; height: 1.1em;
+  background: #f97316; border-radius: 2px;
+}
+
+/* ── Requisitos ──────────────────────────────────────────────── */
+.requisitos { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 2rem; }
+
+.requisito {
+  display: flex; align-items: center; gap: 1rem;
+  padding: 0.875rem 1.25rem; background: #ffffff;
+  border: 1px solid #e2e8f0; border-radius: 10px;
+  box-shadow: 0 1px 2px rgba(15,23,42,0.04);
+}
+
+.requisito__icono  { font-size: 1.5rem; flex-shrink: 0; }
+.requisito__nombre { font-size: 0.95rem; font-weight: 600; color: #0f172a; }
+.requisito__url    { font-size: 0.8rem; color: #64748b; font-family: 'Cascadia Code', monospace; margin-top: 2px; }
+
+/* ── Tarjeta de comando ──────────────────────────────────────── */
+.comando {
+  background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px;
+  padding: 1.1rem 1.25rem; margin-bottom: 0.75rem;
+  box-shadow: 0 1px 2px rgba(15,23,42,0.04);
+  transition: box-shadow 0.15s ease;
+}
+
+.comando:hover { box-shadow: 0 4px 12px rgba(15,23,42,0.08); }
+
+.comando--peligroso {
+  border-color: #fecaca; background: #fffafa;
+}
+
+.comando__cabecera {
+  display: flex; align-items: center; gap: 0.75rem;
+  margin-bottom: 0.5rem; flex-wrap: wrap;
+}
+
+.comando__cmd {
+  font-family: 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+  font-size: 0.875rem; font-weight: 600; color: #0f172a;
+  background: #f1f5f9; padding: 4px 10px; border-radius: 6px;
+  border: 1px solid #e2e8f0;
+}
+
+.comando--peligroso .comando__cmd { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+
+.comando__badge {
+  font-size: 0.7rem; font-weight: 700; padding: 2px 8px;
+  border-radius: 20px; text-transform: uppercase; letter-spacing: 0.05em;
+  background: #f1f5f9; color: #64748b; border: 1px solid #e2e8f0;
+}
+
+.comando__badge--peligroso { background: #fef2f2; color: #dc2626; border-color: #fecaca; }
+.comando__badge--componente { background: #dbeafe; color: #1d4ed8; border-color: #bfdbfe; }
+.comando__badge--servicio   { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
+.comando__badge--pipe       { background: #f3e8ff; color: #7e22ce; border-color: #ddd6fe; }
+.comando__badge--guard      { background: #fff7ed; color: #c2410c; border-color: #fed7aa; }
+
+.comando__descripcion {
+  font-size: 0.875rem; color: #475569; line-height: 1.6; margin: 0 0 0.4rem;
+}
+
+.comando__ejemplo {
+  display: flex; align-items: center; gap: 0.5rem;
+  font-size: 0.8rem; margin-top: 0.4rem;
+  padding: 0.4rem 0.75rem; background: #f8fafc;
+  border-radius: 6px; border: 1px solid #f1f5f9;
+}
+
+.comando__ejemplo-label { font-weight: 600; color: #64748b; flex-shrink: 0; }
+.comando__ejemplo code  { font-family: 'Cascadia Code', monospace; color: #0f172a; }
+
+/* ── Proceso de build ────────────────────────────────────────── */
+.proceso-build {
+  display: flex; flex-direction: column; gap: 0.5rem;
+  margin: 1rem 0 1.5rem;
+}
+
+.proceso-paso {
+  display: flex; align-items: center; gap: 1rem;
+  padding: 0.75rem 1rem; background: #ffffff;
+  border: 1px solid #e2e8f0; border-radius: 8px;
+}
+
+.proceso-paso__num {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: #f97316; color: white;
+  font-size: 0.8rem; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+
+.proceso-paso__titulo { font-size: 0.9rem; font-weight: 600; color: #0f172a; }
+.proceso-paso__desc   { font-size: 0.8rem; color: #64748b; margin-top: 2px; }
+
+/* ── Flujo Git ───────────────────────────────────────────────── */
+.flujo-git {
+  display: flex; align-items: center; gap: 0.5rem;
+  flex-wrap: wrap; margin: 1rem 0 1.5rem;
+  padding: 1.25rem; background: #f8fafc;
+  border: 1px solid #e2e8f0; border-radius: 12px;
+}
+
+.flujo-git__paso {
+  display: flex; flex-direction: column; align-items: center; gap: 0.3rem;
+  text-align: center; min-width: 120px;
+}
+
+.flujo-git__num {
+  width: 24px; height: 24px; border-radius: 50%;
+  background: #0f172a; color: white;
+  font-size: 0.75rem; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.flujo-git__cmd {
+  font-family: 'Cascadia Code', monospace; font-size: 0.75rem;
+  background: #1e293b; color: #e2e8f0;
+  padding: 3px 8px; border-radius: 4px;
+}
+
+.flujo-git__desc { font-size: 0.72rem; color: #64748b; }
+
+.flujo-git__flecha { font-size: 1.25rem; color: #cbd5e1; flex-shrink: 0; }
+
+/* ── Extensiones ─────────────────────────────────────────────── */
+.extension {
+  background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px;
+  padding: 1.1rem 1.25rem; margin-bottom: 0.75rem;
+  box-shadow: 0 1px 2px rgba(15,23,42,0.04);
+}
+
+.extension--imprescindible {
+  border-color: #fde68a; background: #fffbeb;
+}
+
+.extension__cabecera {
+  display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem;
+}
+
+.extension__icono  { font-size: 1.5rem; flex-shrink: 0; }
+.extension__info   { flex: 1; }
+.extension__nombre { font-size: 0.95rem; font-weight: 700; color: #0f172a; }
+.extension__autor  { font-size: 0.78rem; color: #64748b; }
+
+.extension__badge { font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 20px; }
+.extension__badge--imprescindible { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+
+.extension__descripcion { font-size: 0.875rem; color: #475569; line-height: 1.6; margin: 0 0 0.5rem; }
+
+.extension__id {
+  display: flex; align-items: center; gap: 0.5rem;
+  font-size: 0.78rem;
+}
+
+.extension__id-label { color: #94a3b8; font-weight: 600; }
+.extension__id code  {
+  font-family: 'Cascadia Code', monospace; color: #4f46e5;
+  background: #eef2ff; padding: 1px 6px; border-radius: 3px;
+}
+
+/* ── Tablas ──────────────────────────────────────────────────── */
+.tabla-wrapper { overflow-x: auto; margin: 0.75rem 0 1.5rem; border-radius: 10px; border: 1px solid #e2e8f0; }
+.tabla { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+.tabla th {
+  background: #f1f5f9; color: #374151; font-weight: 700; padding: 0.75rem 1rem;
+  text-align: left; font-size: 0.8rem; text-transform: uppercase;
+  letter-spacing: 0.05em; border-bottom: 1px solid #e2e8f0;
+}
+.tabla td { padding: 0.75rem 1rem; color: #475569; border-top: 1px solid #f1f5f9; line-height: 1.5; }
+.tabla tr:hover td { background: #f8fafc; }
+.tabla td code { font-family: 'Cascadia Code', monospace; font-size: 0.8em; background: #eef2ff; color: #4f46e5; padding: 1px 5px; border-radius: 3px; }
+
+/* ── Teclado (kbd) ───────────────────────────────────────────── */
+.kbd {
+  display: inline-block; font-family: 'Cascadia Code', monospace;
+  font-size: 0.78rem; padding: 2px 7px;
+  background: #f1f5f9; border: 1px solid #cbd5e1;
+  border-bottom: 2px solid #94a3b8; border-radius: 4px;
+  color: #0f172a; white-space: nowrap;
+}
+
+/* ── Código ──────────────────────────────────────────────────── */
+.codigo {
+  background: #1e293b; border: 1px solid #334155; border-radius: 10px;
+  padding: 1.25rem 1.5rem; overflow-x: auto; margin: 0.75rem 0 1.5rem;
+  font-size: 0.82rem; line-height: 1.7;
+}
+.codigo code {
+  color: #e2e8f0; font-family: 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+  white-space: pre; background: none; padding: 0; border-radius: 0;
+}
+
+/* ── Notas ───────────────────────────────────────────────────── */
+.nota {
+  display: flex; gap: 0.75rem; background: #eff6ff;
+  border: 1px solid #bfdbfe; border-left: 4px solid #3b82f6;
+  border-radius: 0 8px 8px 0; padding: 1rem 1.25rem;
+  margin: 1.5rem 0; font-size: 0.875rem; line-height: 1.6; color: #1e40af;
+}
+.nota--final { background: #ecfdf5; border-color: #a7f3d0; border-left-color: #10b981; color: #065f46; }
+.nota__icono { font-size: 1.25rem; flex-shrink: 0; line-height: 1.4; }
+.nota p { margin: 0; }
+.nota code { font-family: 'Cascadia Code', monospace; font-size: 0.85em; background: rgba(59,130,246,0.1); padding: 1px 5px; border-radius: 3px; }
+
+/* ── Scrollbar ───────────────────────────────────────────────── */
+.herramientas__indice::-webkit-scrollbar { width: 4px; }
+.herramientas__indice::-webkit-scrollbar-track { background: transparent; }
+.herramientas__indice::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 2px; }
+
+/* ── Responsive ──────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .herramientas__layout { grid-template-columns: 1fr; }
+  .herramientas__indice {
+    position: static; height: auto; display: flex; flex-wrap: wrap;
+    gap: 0.25rem; padding: 1rem; border-right: none; border-bottom: 1px solid #e2e8f0;
+  }
+  .herramientas__indice-titulo { width: 100%; }
+  .herramientas__indice-item {
+    width: auto; padding: 0.35rem 0.65rem; border-left: none;
+    border-bottom: 2px solid transparent; border-radius: 6px; font-size: 0.78rem;
+  }
+  .herramientas__indice-item--activo { border-bottom-color: #f97316; border-left-color: transparent; }
+  .herramientas__contenido { padding: 1.5rem; }
+  .flujo-git { flex-direction: column; align-items: flex-start; }
+  .flujo-git__flecha { transform: rotate(90deg); }
+}

@@ -1,0 +1,251 @@
+/* =============================================================
+   ARCHIVO: src/app/components/task-card/task-card.component.css
+   =============================================================
+
+   ¿QUÉ ES ESTE ARCHIVO?
+   Son los estilos CSS del componente TaskCardComponent.
+   Solo afectan a los elementos de task-card.component.html.
+
+   METODOLOGÍA BEM (Block Element Modifier):
+   ┌─────────────────────────────────────────────────────────┐
+   │  Block:    .task-card                                   │
+   │  Element:  .task-card__header   (__doble guión bajo)    │
+   │  Modifier: .task-card--alta     (--doble guión)         │
+   └─────────────────────────────────────────────────────────┘
+
+   BEM hace que los nombres sean autodescriptivos:
+   - .task-card__titulo → el título DENTRO de task-card
+   - .task-card--alta   → variante de task-card para prioridad alta
+   - .task-card__titulo--tachado → variante del título cuando está completada
+
+   ENCAPSULACIÓN (View Encapsulation):
+   Estos estilos NO afectan a otros componentes aunque usen las mismas clases.
+   Angular añade atributos únicos: .task-card[_ngcontent-xxx] { }
+   ============================================================= */
+
+
+/* ============================================================
+   BLOQUE: .task-card
+   ============================================================ */
+
+.task-card {
+  background: white;
+  border-radius: 12px;
+  /* ↑ border-radius: esquinas redondeadas. 12px da aspecto de tarjeta moderna. */
+
+  padding: 1.25rem;
+  /* ↑ Espacio interno. 1.25rem = 20px. */
+
+  border: 1px solid #e2e8f0;
+  /* ↑ Borde sutil gris claro. Da definición a la tarjeta sin ser agresivo. */
+
+  transition: all 0.2s ease;
+  /* ↑ Anima TODOS los cambios de propiedades CSS en 200ms.
+       Afecta a: transform (hover), box-shadow (hover), opacity (completada).
+       'ease' = aceleración suave al inicio y final de la animación. */
+
+  display: flex;
+  flex-direction: column;
+  /* ↑ Los hijos (header, body, footer) se apilan verticalmente. */
+
+  gap: 0.75rem;
+  /* ↑ Espacio entre los hijos flex. Equivalente a margin-bottom en cada hijo,
+       pero más semántico y sin afectar al último elemento. */
+}
+
+.task-card:hover {
+  /* ↑ :hover → pseudo-clase CSS. Se aplica cuando el cursor está encima.
+       La transition de arriba anima estos cambios suavemente. */
+
+  transform: translateY(-2px);
+  /* ↑ Mueve la tarjeta 2px hacia arriba al hacer hover.
+       Efecto visual de "elevación" o "levantamiento".
+       translateY(-2px): Y negativo = hacia arriba. */
+
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.10);
+  border-color: #cbd5e1;
+  /* ↑ Sombra que aparece al hacer hover, reforzando el efecto de elevación.
+       Formato: offset-x offset-y blur spread color
+       0 8px 24px → sin offset horizontal, 8px vertical, 24px de difuminado
+       rgba(0,0,0,0.08) → negro con 8% de opacidad (sombra muy sutil) */
+}
+
+
+/* ============================================================
+   MODIFICADORES DEL BLOQUE: variantes de .task-card
+   ============================================================ */
+
+.task-card--completada {
+  /* ↑ Modificador BEM: variante para tareas completadas.
+       Angular añade esta clase cuando tarea.completada === true.
+       Ver: [class.task-card--completada]="tarea.completada" en el HTML. */
+
+  opacity: 0.6;
+  /* ↑ Reduce la opacidad al 60%. Indica visualmente que está "hecha".
+       Afecta a TODO el contenido de la tarjeta (texto, botones, etc.). */
+
+  background: #f8fafc;
+  /* ↑ Fondo gris muy claro para reforzar el estado completado. */
+}
+
+.task-card--alta {
+  /* ↑ Modificador para tareas de prioridad alta (y no completadas).
+       Añade un borde izquierdo de color rojo como indicador visual urgente. */
+
+  border-left: 4px solid #ef4444;
+  /* ↑ Borde izquierdo de 4px en rojo. Patrón visual común para urgencia.
+       Solo el lado izquierdo, no los 4 lados (no queremos una caja roja). */
+}
+
+
+/* ============================================================
+   ELEMENTO: .task-card__header
+   ============================================================ */
+
+.task-card__header {
+  display: flex;
+  justify-content: space-between;
+  /* ↑ Prioridad a la izquierda, estado a la derecha. */
+  align-items: center;
+}
+
+.task-card__priority-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.task-card__estado {
+  font-size: 0.7rem;
+  padding: 2px 8px;
+  border-radius: 20px;
+  /* ↑ border-radius muy grande → forma de "píldora" o "chip". */
+  background: #f1f5f9;
+  color: #64748b;
+  /* ↑ Estado por defecto (pendiente): gris claro. */
+}
+
+/* Modificadores del estado: cambian color según el valor */
+.task-card__estado--completada {
+  background: #dcfce7; /* Verde claro */
+  color: #16a34a;      /* Verde oscuro */
+}
+
+.task-card__estado--progreso {
+  background: #fef3c7; /* Amarillo claro */
+  color: #d97706;      /* Amarillo oscuro */
+}
+
+
+/* ============================================================
+   ELEMENTO: .task-card__body
+   ============================================================ */
+
+.task-card__titulo {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1e293b;
+  margin: 0;
+  /* ↑ Los <h3> tienen margin por defecto en los navegadores.
+       margin: 0 lo elimina para controlar el espaciado con gap del padre. */
+}
+
+.task-card__titulo--tachado {
+  /* ↑ Modificador: se aplica cuando la tarea está completada. */
+  text-decoration: line-through;
+  /* ↑ Texto tachado: indica visualmente que la tarea está hecha. */
+  color: #94a3b8;
+  /* ↑ Color gris para reforzar el estado "completado". */
+}
+
+.task-card__descripcion {
+  font-size: 0.85rem;
+  color: #64748b;
+  margin: 0;
+  line-height: 1.5;
+  /* ↑ line-height: espacio entre líneas. 1.5 = 150% del tamaño de fuente.
+       Mejora la legibilidad de textos largos. */
+}
+
+.task-card__etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  /* ↑ flex-wrap: wrap → las etiquetas saltan a la siguiente línea si no caben.
+       Sin wrap, se comprimirían o saldrían del contenedor. */
+  gap: 0.4rem;
+  margin-top: 0.25rem;
+}
+
+.task-card__etiqueta {
+  font-size: 0.7rem;
+  background: #eff6ff;  /* Azul muy claro */
+  color: #3b82f6;       /* Azul medio */
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+
+/* ============================================================
+   ELEMENTO: .task-card__footer
+   ============================================================ */
+
+.task-card__footer {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid #f1f5f9;
+  /* ↑ Línea separadora sutil entre el cuerpo y el pie de la tarjeta. */
+}
+
+.task-card__fecha {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  flex: 1;
+  /* ↑ flex: 1 → este elemento ocupa todo el espacio disponible.
+       Los botones de acción quedan a la derecha porque tienen tamaño fijo.
+       Es como: flex-grow: 1, flex-shrink: 1, flex-basis: 0 */
+}
+
+.task-card__vencimiento {
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+.task-card__vencimiento--urgente {
+  /* ↑ Modificador: se aplica cuando estaVencida() devuelve true. */
+  color: #ef4444;
+  font-weight: 600;
+  /* ↑ Rojo + negrita para llamar la atención sobre la fecha vencida. */
+}
+
+.task-card__actions {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.task-card__btn {
+  background: none;
+  /* ↑ Sin fondo por defecto. El fondo aparece en :hover. */
+  border: none;
+  cursor: pointer;
+  /* ↑ cursor: pointer → el cursor cambia a manita al pasar por encima.
+       Indica que el elemento es clicable. */
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  transition: background 0.15s;
+  /* ↑ Solo animamos el background (no 'all') para mejor rendimiento. */
+  text-decoration: none;
+  /* ↑ Para el <a> que actúa como botón: elimina el subrayado. */
+}
+
+.task-card__btn:hover {
+  background: #f1f5f9;
+  /* ↑ Fondo gris claro al hacer hover. Indica que el botón es interactivo. */
+}
+
+.task-card__btn--delete:hover {
+  background: #fee2e2;
+  /* ↑ Fondo rojo claro para el botón de eliminar.
+       Señal visual de que esta acción es destructiva/peligrosa. */
+}

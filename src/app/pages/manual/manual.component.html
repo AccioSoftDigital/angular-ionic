@@ -1,0 +1,878 @@
+<div class="manual">
+
+  <!-- CABECERA DEL MANUAL -->
+  <header class="manual__header">
+    <div class="manual__header-top">
+      <span class="manual__badge">📘 Guía Pedagógica</span>
+      <span class="manual__version">Angular 17 · TypeScript · 20 secciones</span>
+    </div>
+    <h1 class="manual__titulo">Manual del Proyecto TaskMaster</h1>
+    <p class="manual__descripcion">
+      Sigue este manual en orden para entender cada concepto Angular usado en este proyecto.
+      Cada sección incluye el código real del proyecto como ejemplo.
+    </p>
+    <div class="manual__progreso-wrapper">
+      <div class="manual__progreso-barra">
+        <div class="manual__progreso-fill" [style.width.%]="progreso()"></div>
+      </div>
+      <span class="manual__progreso-texto">
+        Sección {{ seccionActiva() + 1 }} de {{ totalSecciones() }} ({{ progreso() }}%)
+      </span>
+    </div>
+  </header>
+
+  <div class="manual__layout">
+
+    <!-- ÍNDICE DE NAVEGACIÓN -->
+    <nav class="manual__indice">
+      <h2 class="manual__indice-titulo">Índice</h2>
+      @for (seccion of secciones; track seccion.id) {
+        <button class="manual__indice-item"
+                [class.manual__indice-item--activo]="seccionActiva() === seccion.id"
+                (click)="irA(seccion.id)">
+          <span class="manual__indice-icono">{{ seccion.icono }}</span>
+          <span class="manual__indice-texto">
+            <span class="manual__indice-num">{{ seccion.id + 1 }}.</span>
+            {{ seccion.titulo }}
+          </span>
+        </button>
+      }
+    </nav>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="manual__contenido">
+
+      <!-- ══════════════════════════════════════════════════════════
+           SECCIÓN 0: ESTRUCTURA DEL PROYECTO
+           ══════════════════════════════════════════════════════════ -->
+      @if (seccionActiva() === 0) {
+        <article class="seccion">
+          <div class="seccion__cabecera">
+            <span class="seccion__icono">🗂️</span>
+            <div>
+              <h2 class="seccion__titulo">Estructura del Proyecto</h2>
+              <p class="seccion__subtitulo">Qué hace cada archivo y carpeta</p>
+            </div>
+          </div>
+          <div class="seccion__intro">
+            <p>Antes de ver código Angular, es fundamental entender <strong>para qué sirve cada archivo</strong>
+            que genera el CLI cuando creas un proyecto nuevo con <code>ng new</code>.</p>
+          </div>
+          <h3 class="seccion__h3">📦 Archivos de configuración (raíz del proyecto)</h3>
+          <div class="tabla-wrapper">
+            <table class="tabla">
+              <thead><tr><th>Archivo</th><th>Para qué sirve</th><th>¿Lo tocamos?</th></tr></thead>
+              <tbody>
+                <tr><td><code>package.json</code></td><td>Lista de dependencias y scripts npm (<code>npm start</code>, <code>npm build</code>)</td><td>Raramente</td></tr>
+                <tr><td><code>angular.json</code></td><td>Configuración del CLI: qué archivos compilar, dónde está el index.html, estilos globales</td><td>Raramente</td></tr>
+                <tr><td><code>tsconfig.json</code></td><td>Configuración de TypeScript: qué versión de JS generar, qué errores activar</td><td>Raramente</td></tr>
+                <tr><td><code>.gitignore</code></td><td>Archivos que Git ignora: <code>node_modules/</code>, <code>dist/</code></td><td>No</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3 class="seccion__h3">📁 Carpeta <code>src/</code> — el código de la app</h3>
+          <div class="tabla-wrapper">
+            <table class="tabla">
+              <thead><tr><th>Ruta</th><th>Para qué sirve</th></tr></thead>
+              <tbody>
+                <tr><td><code>src/main.ts</code></td><td>Punto de entrada. Arranca la aplicación con <code>bootstrapApplication()</code></td></tr>
+                <tr><td><code>src/index.html</code></td><td>El único HTML de la SPA. Contiene <code>&lt;app-root&gt;</code> donde Angular renderiza todo</td></tr>
+                <tr><td><code>src/styles.css</code></td><td>Estilos CSS globales (reset, fuentes, variables CSS). Se aplican a toda la app</td></tr>
+                <tr><td><code>src/app/app.component.ts</code></td><td>Componente raíz. Contiene el <code>&lt;app-header&gt;</code> y el <code>&lt;router-outlet&gt;</code></td></tr>
+                <tr><td><code>src/app/app.routes.ts</code></td><td>Mapa de rutas: qué URL carga qué componente</td></tr>
+                <tr><td><code>src/app/components/</code></td><td>Componentes reutilizables: header, task-card, task-form, task-list, empty-state</td></tr>
+                <tr><td><code>src/app/pages/</code></td><td>Páginas completas: home, tasks, task-detail, about, manual (esta página)</td></tr>
+                <tr><td><code>src/app/services/</code></td><td>Servicios: lógica de negocio compartida entre componentes</td></tr>
+                <tr><td><code>src/app/models/</code></td><td>Interfaces TypeScript: definen la forma de los datos (Task, Prioridad, etc.)</td></tr>
+                <tr><td><code>src/app/pipes/</code></td><td>Pipes personalizados: transforman datos en el template</td></tr>
+                <tr><td><code>src/app/guards/</code></td><td>Guards: protegen rutas de acceso no autorizado</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="nota">
+            <span class="nota__icono">💡</span>
+            <p><strong>Regla de oro:</strong> cada carpeta tiene una responsabilidad única.
+            Los <em>components</em> son reutilizables, las <em>pages</em> son únicas por ruta,
+            los <em>services</em> gestionan datos, los <em>models</em> definen tipos.</p>
+          </div>
+        </article>
+      }
+
+      <!-- ══════════════════════════════════════════════════════════
+           SECCIÓN 1: COMPONENTES
+           ══════════════════════════════════════════════════════════ -->
+      @if (seccionActiva() === 1) {
+        <article class="seccion">
+          <div class="seccion__cabecera">
+            <span class="seccion__icono">🧩</span>
+            <div>
+              <h2 class="seccion__titulo">Componentes</h2>
+              <p class="seccion__subtitulo">La unidad básica de Angular</p>
+            </div>
+          </div>
+          <div class="seccion__intro">
+            <p>Un componente es una <strong>pieza de UI reutilizable</strong> con su propia lógica, template y estilos.
+            Todo en Angular es un componente: desde el botón más pequeño hasta la página completa.</p>
+          </div>
+          <h3 class="seccion__h3">Las 3 partes de un componente</h3>
+          <div class="tres-columnas">
+            <div class="columna columna--ts">
+              <div class="columna__header">📄 .ts — Lógica</div>
+              <div class="columna__body">
+                <p>TypeScript. Define qué datos maneja el componente y qué puede hacer.</p>
+                <p>Ejemplo: <code>header.component.ts</code></p>
+              </div>
+            </div>
+            <div class="columna columna--html">
+              <div class="columna__header">🌐 .html — Template</div>
+              <div class="columna__body">
+                <p>HTML + directivas Angular. Define cómo se ve en pantalla.</p>
+                <p>Ejemplo: <code>header.component.html</code></p>
+              </div>
+            </div>
+            <div class="columna columna--css">
+              <div class="columna__header">🎨 .css — Estilos</div>
+              <div class="columna__body">
+                <p>CSS encapsulado. Solo afecta a este componente.</p>
+                <p>Ejemplo: <code>header.component.css</code></p>
+              </div>
+            </div>
+          </div>
+          <h3 class="seccion__h3">El decorador &#64;Component</h3>
+          <pre class="codigo"><code>{{ codigoDecorador }}</code></pre>
+          <h3 class="seccion__h3">Inline vs Archivos separados</h3>
+          <div class="tabla-wrapper">
+            <table class="tabla">
+              <thead><tr><th>Propiedad</th><th>Cuándo usarla</th><th>Ejemplo en este proyecto</th></tr></thead>
+              <tbody>
+                <tr><td><code>template: `...`</code></td><td>Componentes pequeños (&lt; 15 líneas HTML)</td><td><code>empty-state.component.ts</code></td></tr>
+                <tr><td><code>templateUrl: '...'</code></td><td>Componentes medianos o grandes</td><td><code>header.component.ts</code>, <code>task-card.component.ts</code></td></tr>
+                <tr><td><code>styles: [...]</code></td><td>Pocos estilos, prototipado rápido</td><td><code>empty-state.component.ts</code></td></tr>
+                <tr><td><code>styleUrl: '...'</code></td><td>Estilos complejos, proyectos profesionales</td><td><code>header.component.ts</code>, <code>task-card.component.ts</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="nota">
+            <span class="nota__icono">🔍</span>
+            <p><strong>Abre en VS Code:</strong> <code>src/app/components/header/</code>
+            y observa los 3 archivos. Luego compáralo con
+            <code>src/app/components/empty-state/empty-state.component.ts</code>
+            que tiene todo en un solo archivo.</p>
+          </div>
+        </article>
+      }
+
+      <!-- ══════════════════════════════════════════════════════════
+           SECCIÓN 2: DATA BINDING
+           ══════════════════════════════════════════════════════════ -->
+      @if (seccionActiva() === 2) {
+        <article class="seccion">
+          <div class="seccion__cabecera">
+            <span class="seccion__icono">🔗</span>
+            <div>
+              <h2 class="seccion__titulo">Data Binding</h2>
+              <p class="seccion__subtitulo">Conectar TypeScript con el HTML</p>
+            </div>
+          </div>
+          <div class="seccion__intro">
+            <p>El <strong>data binding</strong> es el mecanismo que sincroniza los datos de TypeScript
+            con lo que se muestra en el HTML, y viceversa. Es el corazón de Angular.</p>
+          </div>
+          <h3 class="seccion__h3">Los 4 tipos de binding</h3>
+          <div class="binding-grid">
+            <div class="binding-card binding-card--interpolacion">
+              <div class="binding-card__tipo">1. Interpolación</div>
+              <div class="binding-card__sintaxis">{{ "{{ expresión }}" }}</div>
+              <div class="binding-card__direccion">TypeScript → HTML</div>
+              <div class="binding-card__ejemplo"><code>{{ "{{ tarea.titulo }}" }}</code> → muestra el texto</div>
+            </div>
+            <div class="binding-card binding-card--property">
+              <div class="binding-card__tipo">2. Property Binding</div>
+              <div class="binding-card__sintaxis">[propiedad]="expresión"</div>
+              <div class="binding-card__direccion">TypeScript → HTML</div>
+              <div class="binding-card__ejemplo"><code>[class.completada]="tarea.completada"</code></div>
+            </div>
+            <div class="binding-card binding-card--event">
+              <div class="binding-card__tipo">3. Event Binding</div>
+              <div class="binding-card__sintaxis">(evento)="método()"</div>
+              <div class="binding-card__direccion">HTML → TypeScript</div>
+              <div class="binding-card__ejemplo"><code>(click)="onToggle()"</code> → llama al método</div>
+            </div>
+            <div class="binding-card binding-card--twoway">
+              <div class="binding-card__tipo">4. Two-Way Binding</div>
+              <div class="binding-card__sintaxis">[(ngModel)]="propiedad"</div>
+              <div class="binding-card__direccion">TypeScript ↔ HTML</div>
+              <div class="binding-card__ejemplo"><code>[(ngModel)]="busqueda"</code> → bidireccional</div>
+            </div>
+          </div>
+          <h3 class="seccion__h3">Ejemplos reales en <code>task-card.component.html</code></h3>
+          <pre class="codigo"><code>{{ codigoDataBinding }}</code></pre>
+          <div class="nota">
+            <span class="nota__icono">💡</span>
+            <p><strong>Regla mnemotécnica:</strong><br>
+            <code>[ ]</code> = corchetes = <em>entran datos</em> (TypeScript → DOM)<br>
+            <code>( )</code> = paréntesis = <em>salen eventos</em> (DOM → TypeScript)<br>
+            <code>[( )]</code> = banana in a box = <em>bidireccional</em></p>
+          </div>
+        </article>
+      }
+
+      <!-- ══════════════════════════════════════════════════════════
+           SECCIÓN 3: @INPUT Y @OUTPUT
+           ══════════════════════════════════════════════════════════ -->
+      @if (seccionActiva() === 3) {
+        <article class="seccion">
+          <div class="seccion__cabecera">
+            <span class="seccion__icono">📥</span>
+            <div>
+              <h2 class="seccion__titulo">&#64;Input y &#64;Output</h2>
+              <p class="seccion__subtitulo">Comunicación entre componentes padre e hijo</p>
+            </div>
+          </div>
+          <div class="seccion__intro">
+            <p>Angular sigue un <strong>flujo de datos unidireccional</strong>:
+            los datos bajan del padre al hijo con <code>&#64;Input()</code>,
+            y los eventos suben del hijo al padre con <code>&#64;Output()</code>.</p>
+          </div>
+          <div class="flujo-diagrama">
+            <div class="flujo-padre">
+              <div class="flujo-label">Padre</div>
+              <div class="flujo-nombre">TaskListComponent</div>
+            </div>
+            <div class="flujo-flechas">
+              <div class="flujo-flecha flujo-flecha--abajo">
+                <span>[tarea]="item"</span>
+                <span class="flujo-flecha__tipo">&#64;Input — datos bajan</span>
+              </div>
+              <div class="flujo-flecha flujo-flecha--arriba">
+                <span>(toggleCompletada)="onToggle($event)"</span>
+                <span class="flujo-flecha__tipo">&#64;Output — eventos suben</span>
+              </div>
+            </div>
+            <div class="flujo-hijo">
+              <div class="flujo-label">Hijo</div>
+              <div class="flujo-nombre">TaskCardComponent</div>
+            </div>
+          </div>
+          <h3 class="seccion__h3">&#64;Input — recibir datos del padre</h3>
+          <pre class="codigo"><code>{{ codigoInput }}</code></pre>
+          <h3 class="seccion__h3">&#64;Output — emitir eventos al padre</h3>
+          <pre class="codigo"><code>{{ codigoOutput }}</code></pre>
+          <div class="nota">
+            <span class="nota__icono">🔍</span>
+            <p><strong>Abre en VS Code:</strong> <code>task-card.component.ts</code> y busca
+            <code>&#64;Input</code> y <code>&#64;Output</code>. Luego abre
+            <code>task-list.component.ts</code> para ver cómo el padre usa esos inputs y outputs.</p>
+          </div>
+        </article>
+      }
+
+      <!-- ══════════════════════════════════════════════════════════
+           SECCIÓN 4: CONTROL DE FLUJO
+           ══════════════════════════════════════════════════════════ -->
+      @if (seccionActiva() === 4) {
+        <article class="seccion">
+          <div class="seccion__cabecera">
+            <span class="seccion__icono">🔄</span>
+            <div>
+              <h2 class="seccion__titulo">Control de Flujo</h2>
+              <p class="seccion__subtitulo">&#64;if, &#64;for, &#64;else — nueva sintaxis Angular 17</p>
+            </div>
+          </div>
+          <div class="seccion__intro">
+            <p>Angular 17 introdujo una <strong>nueva sintaxis de control de flujo</strong> que reemplaza
+            las directivas estructurales <code>*ngIf</code> y <code>*ngFor</code>.
+            Es más legible, más potente y con mejor rendimiento.</p>
+          </div>
+          <h3 class="seccion__h3">&#64;if — renderizado condicional</h3>
+          <div class="comparacion">
+            <div class="comparacion__antes">
+              <div class="comparacion__label">❌ Antes (Angular &lt; 17)</div>
+              <pre class="codigo codigo--antes"><code>{{ codigoIfAntes }}</code></pre>
+            </div>
+            <div class="comparacion__ahora">
+              <div class="comparacion__label">✅ Ahora (Angular 17+)</div>
+              <pre class="codigo codigo--ahora"><code>{{ codigoIfAhora }}</code></pre>
+            </div>
+          </div>
+          <h3 class="seccion__h3">&#64;for — renderizado de listas</h3>
+          <div class="comparacion">
+            <div class="comparacion__antes">
+              <div class="comparacion__label">❌ Antes (Angular &lt; 17)</div>
+              <pre class="codigo codigo--antes"><code>{{ codigoForAntes }}</code></pre>
+            </div>
+            <div class="comparacion__ahora">
+              <div class="comparacion__label">✅ Ahora (Angular 17+)</div>
+              <pre class="codigo codigo--ahora"><code>{{ codigoForAhora }}</code></pre>
+            </div>
+          </div>
+          <h3 class="seccion__h3">Variables especiales en &#64;for</h3>
+          <pre class="codigo"><code>{{ codigoForVariables }}</code></pre>
+          <div class="nota">
+            <span class="nota__icono">⚠️</span>
+            <p><strong>track es OBLIGATORIO</strong> en &#64;for. Le dice a Angular cómo identificar
+            cada elemento para optimizar el re-renderizado. Sin track, Angular destruye y recrea
+            todos los elementos al cambiar la lista. Con track, solo actualiza los que cambiaron.</p>
+          </div>
+        </article>
+      }
+
+      <!-- ══════════════════════════════════════════════════════════
+           SECCIÓN 5: SIGNALS
+           ══════════════════════════════════════════════════════════ -->
+      @if (seccionActiva() === 5) {
+        <article class="seccion">
+          <div class="seccion__cabecera">
+            <span class="seccion__icono">⚡</span>
+            <div>
+              <h2 class="seccion__titulo">Signals</h2>
+              <p class="seccion__subtitulo">Reactividad moderna en Angular 17</p>
+            </div>
+          </div>
+          <div class="seccion__intro">
+            <p>Los <strong>Signals</strong> son la nueva forma de manejar estado reactivo en Angular 17.
+            Reemplazan a RxJS para casos de uso simples y son más fáciles de entender.</p>
+          </div>
+          <h3 class="seccion__h3">Los 3 tipos de Signal</h3>
+          <pre class="codigo"><code>{{ codigoSignals }}</code></pre>
+          <h3 class="seccion__h3">Cómo leer y modificar un Signal</h3>
+          <pre class="codigo"><code>{{ codigoSignalsModificar }}</code></pre>
+          <h3 class="seccion__h3">Signals en el template</h3>
+          <pre class="codigo"><code>{{ codigoSignalsTemplate }}</code></pre>
+          <div class="nota">
+            <span class="nota__icono">💡</span>
+            <p><strong>¿Por qué Signals en lugar de propiedades normales?</strong><br>
+            Con una propiedad normal, Angular no sabe cuándo cambió y tiene que revisar
+            toda la app en cada ciclo de detección de cambios.<br>
+            Con Signals, Angular sabe exactamente qué cambió y solo actualiza
+            las partes del DOM afectadas. Más eficiente y predecible.</p>
+          </div>
+        </article>
+      }
+
+      <!-- ══════════════════════════════════════════════════════════
+           SECCIÓN 6: SERVICIOS
+           ══════════════════════════════════════════════════════════ -->
+      @if (seccionActiva() === 6) {
+        <article class="seccion">
+          <div class="seccion__cabecera">
+            <span class="seccion__icono">🛠️</span>
+            <div>
+              <h2 class="seccion__titulo">Servicios e Inyección de Dependencias</h2>
+              <p class="seccion__subtitulo">Compartir lógica y datos entre componentes</p>
+            </div>
+          </div>
+          <div class="seccion__intro">
+            <p>Un <strong>servicio</strong> es una clase TypeScript que contiene lógica de negocio
+            o datos compartidos. La <strong>inyección de dependencias (DI)</strong> es el mecanismo
+            que Angular usa para crear y distribuir esas instancias.</p>
+          </div>
+          <h3 class="seccion__h3">¿Por qué servicios?</h3>
+          <div class="tabla-wrapper">
+            <table class="tabla">
+              <thead><tr><th>Sin servicios ❌</th><th>Con servicios ✅</th></tr></thead>
+              <tbody>
+                <tr><td>Cada componente tiene su propia copia de los datos</td><td>Todos los componentes comparten la misma instancia</td></tr>
+                <tr><td>Sincronizar datos entre componentes es complejo</td><td>Los cambios se propagan automáticamente via Signals</td></tr>
+                <tr><td>La lógica se mezcla con la presentación</td><td>Separación clara: componente = UI, servicio = datos</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3 class="seccion__h3">Definir un servicio</h3>
+          <pre class="codigo"><code>{{ codigoServicio }}</code></pre>
+          <h3 class="seccion__h3">Inyectar un servicio en un componente</h3>
+          <pre class="codigo"><code>{{ codigoInject }}</code></pre>
+          <div class="nota">
+            <span class="nota__icono">🔍</span>
+            <p><strong>Abre en VS Code:</strong> <code>task.service.ts</code> y observa
+            cómo todos los componentes (header, tasks, task-form) inyectan el mismo servicio
+            y acceden a los mismos datos en tiempo real.</p>
+          </div>
+        </article>
+      }
+
+      <!-- ══════════════════════════════════════════════════════════
+           SECCIÓN 7: PIPES
+           ══════════════════════════════════════════════════════════ -->
+      @if (seccionActiva() === 7) {
+        <article class="seccion">
+          <div class="seccion__cabecera">
+            <span class="seccion__icono">🔧</span>
+            <div>
+              <h2 class="seccion__titulo">Pipes</h2>
+              <p class="seccion__subtitulo">Transformar datos en el template</p>
+            </div>
+          </div>
+          <div class="seccion__intro">
+            <p>Un <strong>pipe</strong> transforma un valor antes de mostrarlo en el template.
+            No modifica el dato original, solo cambia cómo se presenta.
+            Se usa con el operador <code>|</code> (pipe).</p>
+          </div>
+          <h3 class="seccion__h3">Pipes built-in de Angular</h3>
+          <pre class="codigo"><code>{{ codigoPipesBuiltin }}</code></pre>
+          <h3 class="seccion__h3">Pipe personalizado — PrioridadPipe</h3>
+          <pre class="codigo"><code>{{ codigoPipePersonalizado }}</code></pre>
+          <div class="nota">
+            <span class="nota__icono">💡</span>
+            <p><strong>¿Cuándo crear un pipe personalizado?</strong><br>
+            Cuando necesitas transformar datos de la misma forma en varios templates.
+            En lugar de duplicar la lógica, la encapsulas en un pipe y la reutilizas.</p>
+          </div>
+        </article>
+      }
+
+      <!-- ══════════════════════════════════════════════════════════
+           SECCIÓN 8: FORMULARIOS REACTIVOS
+           ══════════════════════════════════════════════════════════ -->
+      @if (seccionActiva() === 8) {
+        <article class="seccion">
+          <div class="seccion__cabecera">
+            <span class="seccion__icono">📋</span>
+            <div>
+              <h2 class="seccion__titulo">Formularios Reactivos</h2>
+              <p class="seccion__subtitulo">FormBuilder, FormGroup, Validators</p>
+            </div>
+          </div>
+          <div class="seccion__intro">
+            <p>Angular tiene dos enfoques para formularios: <strong>Template-driven</strong> (simple, con ngModel)
+            y <strong>Reactive</strong> (potente, con FormBuilder). Este proyecto usa formularios reactivos
+            porque son más predecibles y fáciles de validar.</p>
+          </div>
+          <h3 class="seccion__h3">Crear el formulario en el .ts</h3>
+          <pre class="codigo"><code>{{ codigoFormulario }}</code></pre>
+          <h3 class="seccion__h3">Conectar con el HTML</h3>
+          <pre class="codigo"><code>{{ codigoFormularioHtml }}</code></pre>
+          <h3 class="seccion__h3">FormArray — lista dinámica de etiquetas</h3>
+          <pre class="codigo"><code>{{ codigoFormArray }}</code></pre>
+          <div class="nota">
+            <span class="nota__icono">🔍</span>
+            <p><strong>Abre en VS Code:</strong> <code>task-form.component.ts</code> y observa
+            cómo el formulario se define en TypeScript y se conecta con el HTML.
+            Luego prueba el formulario en la app: intenta enviar sin rellenar el título.</p>
+          </div>
+        </article>
+      }
+
+      <!-- ══════════════════════════════════════════════════════════
+           SECCIÓN 9: ROUTING
+           ══════════════════════════════════════════════════════════ -->
+      @if (seccionActiva() === 9) {
+        <article class="seccion">
+          <div class="seccion__cabecera">
+            <span class="seccion__icono">🗺️</span>
+            <div>
+              <h2 class="seccion__titulo">Routing</h2>
+              <p class="seccion__subtitulo">Navegación SPA y lazy loading</p>
+            </div>
+          </div>
+          <div class="seccion__intro">
+            <p>El <strong>Router de Angular</strong> mapea URLs a componentes sin recargar la página.
+            Es lo que convierte una web normal en una <strong>SPA (Single Page Application)</strong>.</p>
+          </div>
+          <h3 class="seccion__h3">Definir rutas en app.routes.ts</h3>
+          <pre class="codigo"><code>{{ codigoRoutes }}</code></pre>
+          <h3 class="seccion__h3">Navegar en el template</h3>
+          <pre class="codigo"><code>{{ codigoRoutingTemplate }}</code></pre>
+          <h3 class="seccion__h3">Navegar desde TypeScript</h3>
+          <pre class="codigo"><code>{{ codigoRoutingTs }}</code></pre>
+          <div class="nota">
+            <span class="nota__icono">💡</span>
+            <p><strong>href vs routerLink:</strong><br>
+            <code>href="/tasks"</code> → recarga la página completa (petición HTTP al servidor)<br>
+            <code>routerLink="/tasks"</code> → navegación interna sin recargar (JavaScript)<br>
+            En una SPA, <strong>siempre</strong> usa routerLink para navegar entre páginas de la app.</p>
+          </div>
+        </article>
+      }
+
+      <!-- ══════════════════════════════════════════════════════════
+           SECCIÓN 10: GUARDS
+           ══════════════════════════════════════════════════════════ -->
+      @if (seccionActiva() === 10) {
+        <article class="seccion">
+          <div class="seccion__cabecera">
+            <span class="seccion__icono">🛡️</span>
+            <div>
+              <h2 class="seccion__titulo">Guards</h2>
+              <p class="seccion__subtitulo">Proteger rutas de acceso no autorizado</p>
+            </div>
+          </div>
+          <div class="seccion__intro">
+            <p>Un <strong>guard</strong> es una función que Angular ejecuta antes de navegar a una ruta.
+            Puede permitir o bloquear la navegación según condiciones (usuario logueado, rol, etc.).</p>
+          </div>
+          <h3 class="seccion__h3">Guard funcional (Angular 15+)</h3>
+          <pre class="codigo"><code>{{ codigoGuard }}</code></pre>
+          <h3 class="seccion__h3">Aplicar el guard a una ruta</h3>
+          <pre class="codigo"><code>{{ codigoGuardRuta }}</code></pre>
+          <h3 class="seccion__h3">Tipos de guards</h3>
+          <div class="tabla-wrapper">
+            <table class="tabla">
+              <thead><tr><th>Guard</th><th>Cuándo se ejecuta</th><th>Uso típico</th></tr></thead>
+              <tbody>
+                <tr><td><code>canActivate</code></td><td>Antes de entrar a una ruta</td><td>Verificar autenticación</td></tr>
+                <tr><td><code>canDeactivate</code></td><td>Antes de salir de una ruta</td><td>Confirmar cambios sin guardar</td></tr>
+                <tr><td><code>canActivateChild</code></td><td>Antes de entrar a rutas hijas</td><td>Proteger secciones completas</td></tr>
+                <tr><td><code>resolve</code></td><td>Antes de cargar el componente</td><td>Precargar datos necesarios</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="nota">
+            <span class="nota__icono">🔍</span>
+            <p><strong>Abre en VS Code:</strong> <code>src/app/guards/auth.guard.ts</code>
+            y observa cómo usa <code>inject()</code> fuera del constructor y cómo devuelve
+            un <code>UrlTree</code> para redirigir en lugar de un simple <code>false</code>.</p>
+          </div>
+        </article>
+      }
+
+      <!-- ══════════════════════════════════════════════════════════
+           SECCIÓN 11: MODELOS TYPESCRIPT
+           ══════════════════════════════════════════════════════════ -->
+      @if (seccionActiva() === 11) {
+        <article class="seccion">
+          <div class="seccion__cabecera">
+            <span class="seccion__icono">📐</span>
+            <div>
+              <h2 class="seccion__titulo">Modelos TypeScript</h2>
+              <p class="seccion__subtitulo">Interfaces, tipos y enums</p>
+            </div>
+          </div>
+          <div class="seccion__intro">
+            <p>Los <strong>modelos</strong> definen la forma de los datos con TypeScript.
+            Son la base de todo el proyecto: si el modelo está bien definido,
+            TypeScript detecta errores en tiempo de compilación, no en producción.</p>
+          </div>
+          <h3 class="seccion__h3">task.model.ts — el modelo principal</h3>
+          <pre class="codigo"><code>{{ codigoModelos }}</code></pre>
+          <h3 class="seccion__h3">Utilidades de tipos TypeScript</h3>
+          <pre class="codigo"><code>{{ codigoUtilidades }}</code></pre>
+          <h3 class="seccion__h3">¿Interface o Type?</h3>
+          <div class="tabla-wrapper">
+            <table class="tabla">
+              <thead><tr><th></th><th>interface</th><th>type</th></tr></thead>
+              <tbody>
+                <tr><td>Objetos</td><td>✅ Recomendado</td><td>✅ También funciona</td></tr>
+                <tr><td>Uniones (<code>'a' | 'b'</code>)</td><td>❌ No puede</td><td>✅ Solo con type</td></tr>
+                <tr><td>Extensión</td><td><code>extends</code></td><td><code>&amp;</code> (intersection)</td></tr>
+                <tr><td>Uso en este proyecto</td><td><code>Task</code>, <code>SeccionManual</code></td><td><code>Prioridad</code>, <code>EstadoTarea</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      }
+
+      <!-- ══════════════════════════════════════════════════════════
+           SECCIÓN 12: CICLO DE VIDA
+           ══════════════════════════════════════════════════════════ -->
+      @if (seccionActiva() === 12) {
+        <article class="seccion">
+          <div class="seccion__cabecera">
+            <span class="seccion__icono">♻️</span>
+            <div>
+              <h2 class="seccion__titulo">Ciclo de Vida</h2>
+              <p class="seccion__subtitulo">ngOnInit, ngOnDestroy, ngOnChanges</p>
+            </div>
+          </div>
+          <div class="seccion__intro">
+            <p>Cada componente Angular tiene un <strong>ciclo de vida</strong> con momentos clave:
+            creación, actualización y destrucción. Angular nos avisa de cada momento
+            con <strong>lifecycle hooks</strong> (métodos que podemos implementar).</p>
+          </div>
+          <h3 class="seccion__h3">Los 3 hooks más importantes</h3>
+          <pre class="codigo"><code>{{ codigoCicloVida }}</code></pre>
+          <h3 class="seccion__h3">Orden de ejecución</h3>
+          <pre class="codigo"><code>{{ codigoCicloOrden }}</code></pre>
+          <div class="nota">
+            <span class="nota__icono">⚠️</span>
+            <p><strong>Error más común:</strong> acceder al DOM en el constructor o en ngOnChanges.
+            El DOM no existe todavía en el constructor. Usa <code>ngAfterViewInit</code> para
+            acceder a elementos del DOM, y <code>ngOnInit</code> para llamadas HTTP y lógica de inicialización.</p>
+          </div>
+        </article>
+      }
+
+      <!-- ══════════════════════════════════════════════════════════
+           SECCIÓN 13: VIEWCHILD
+           ══════════════════════════════════════════════════════════ -->
+      @if (seccionActiva() === 13) {
+        <article class="seccion">
+          <div class="seccion__cabecera">
+            <span class="seccion__icono">🔭</span>
+            <div>
+              <h2 class="seccion__titulo">ViewChild y ContentChild</h2>
+              <p class="seccion__subtitulo">Acceder al DOM y a componentes hijos</p>
+            </div>
+          </div>
+          <div class="seccion__intro">
+            <p><strong>&#64;ViewChild</strong> permite al componente padre acceder directamente
+            a un elemento del DOM o a un componente hijo para llamar sus métodos
+            o leer sus propiedades.</p>
+          </div>
+          <h3 class="seccion__h3">&#64;ViewChild — acceder a un elemento del DOM</h3>
+          <pre class="codigo"><code>{{ codigoViewChild }}</code></pre>
+          <h3 class="seccion__h3">&#64;ViewChild y &#64;ViewChildren — acceder a componentes hijos</h3>
+          <pre class="codigo"><code>{{ codigoViewChildComponente }}</code></pre>
+          <h3 class="seccion__h3">&#64;ContentChild — contenido proyectado con ng-content</h3>
+          <pre class="codigo"><code>{{ codigoContentChild }}</code></pre>
+          <div class="nota">
+            <span class="nota__icono">💡</span>
+            <p><strong>ViewChild vs ContentChild:</strong><br>
+            <code>&#64;ViewChild</code> accede a elementos definidos en el <em>propio template</em> del componente.<br>
+            <code>&#64;ContentChild</code> accede a elementos <em>proyectados desde fuera</em> con <code>ng-content</code>.</p>
+          </div>
+        </article>
+      }
+
+      <!-- ══════════════════════════════════════════════════════════
+           SECCIÓN 14: ENCAPSULACIÓN DE ESTILOS
+           ══════════════════════════════════════════════════════════ -->
+      @if (seccionActiva() === 14) {
+        <article class="seccion">
+          <div class="seccion__cabecera">
+            <span class="seccion__icono">🎨</span>
+            <div>
+              <h2 class="seccion__titulo">Encapsulación de Estilos</h2>
+              <p class="seccion__subtitulo">:host, ::ng-deep, ViewEncapsulation</p>
+            </div>
+          </div>
+          <div class="seccion__intro">
+            <p>Angular <strong>encapsula automáticamente los estilos</strong> de cada componente
+            para que no afecten al resto de la app. Esto evita colisiones de CSS
+            y hace los componentes verdaderamente independientes.</p>
+          </div>
+          <h3 class="seccion__h3">Los 3 modos de encapsulación</h3>
+          <pre class="codigo"><code>{{ codigoEncapsulacion }}</code></pre>
+          <h3 class="seccion__h3">:host y ::ng-deep en la práctica</h3>
+          <pre class="codigo"><code>{{ codigoHost }}</code></pre>
+          <h3 class="seccion__h3">¿Cómo funciona la encapsulación Emulated?</h3>
+          <p class="seccion__p">Angular añade un atributo único a cada elemento del componente
+          (como <code>_ngcontent-abc-c123</code>) y modifica los selectores CSS para que
+          solo apliquen a elementos con ese atributo. Por eso los estilos de un componente
+          no "escapan" a otros componentes.</p>
+          <div class="nota">
+            <span class="nota__icono">⚠️</span>
+            <p><strong>Usa ::ng-deep con cuidado.</strong> Rompe la encapsulación y puede
+            causar efectos secundarios inesperados. Úsalo solo para sobrescribir estilos
+            de librerías externas (Angular Material, PrimeNG, etc.) y siempre dentro de <code>:host</code>
+            para limitar el alcance.</p>
+          </div>
+        </article>
+      }
+
+      <!-- ══════════════════════════════════════════════════════════
+           SECCIÓN 15: HTTPCLIENT
+           ══════════════════════════════════════════════════════════ -->
+      @if (seccionActiva() === 15) {
+        <article class="seccion">
+          <div class="seccion__cabecera">
+            <span class="seccion__icono">🌐</span>
+            <div>
+              <h2 class="seccion__titulo">HttpClient y APIs REST</h2>
+              <p class="seccion__subtitulo">Llamadas HTTP, observables, interceptors</p>
+            </div>
+          </div>
+          <div class="seccion__intro">
+            <p><strong>HttpClient</strong> es el módulo de Angular para hacer peticiones HTTP.
+            Devuelve <strong>Observables</strong> (de RxJS) que se pueden suscribir o usar
+            directamente en el template con el <code>async</code> pipe.</p>
+          </div>
+          <h3 class="seccion__h3">Configurar HttpClient y hacer peticiones</h3>
+          <pre class="codigo"><code>{{ codigoHttpClient }}</code></pre>
+          <h3 class="seccion__h3">Consumir un Observable en el componente</h3>
+          <pre class="codigo"><code>{{ codigoObservable }}</code></pre>
+          <h3 class="seccion__h3">Interceptors — modificar todas las peticiones</h3>
+          <pre class="codigo"><code>{{ codigoInterceptor }}</code></pre>
+          <div class="nota">
+            <span class="nota__icono">💡</span>
+            <p><strong>Este proyecto usa datos en memoria</strong> (task.service.ts con Signals),
+            no una API real. En un proyecto real, el servicio haría llamadas HTTP con HttpClient
+            en lugar de gestionar un array local. La estructura del servicio sería idéntica,
+            solo cambiaría la implementación de los métodos.</p>
+          </div>
+        </article>
+      }
+
+      <!-- ══════════════════════════════════════════════════════════
+           SECCIÓN 16: DIRECTIVAS PERSONALIZADAS
+           ══════════════════════════════════════════════════════════ -->
+      @if (seccionActiva() === 16) {
+        <article class="seccion">
+          <div class="seccion__cabecera">
+            <span class="seccion__icono">📌</span>
+            <div>
+              <h2 class="seccion__titulo">Directivas Personalizadas</h2>
+              <p class="seccion__subtitulo">Crear directivas de atributo y estructurales</p>
+            </div>
+          </div>
+          <div class="seccion__intro">
+            <p>Una <strong>directiva</strong> es una clase que modifica el comportamiento
+            de un elemento HTML. Angular tiene directivas built-in (<code>*ngIf</code>, <code>*ngFor</code>)
+            y podemos crear las nuestras para encapsular comportamiento reutilizable.</p>
+          </div>
+          <h3 class="seccion__h3">Tipos de directivas</h3>
+          <div class="tabla-wrapper">
+            <table class="tabla">
+              <thead><tr><th>Tipo</th><th>Qué hace</th><th>Ejemplo</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Componente</strong></td><td>Directiva con template (la más común)</td><td><code>&lt;app-header&gt;</code></td></tr>
+                <tr><td><strong>Atributo</strong></td><td>Modifica apariencia o comportamiento de un elemento</td><td><code>[appHighlight]</code></td></tr>
+                <tr><td><strong>Estructural</strong></td><td>Añade, elimina o reemplaza elementos del DOM</td><td><code>*ngIf</code>, <code>*ngFor</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3 class="seccion__h3">Directiva de atributo — HighlightDirective</h3>
+          <pre class="codigo"><code>{{ codigoDirectiva }}</code></pre>
+          <h3 class="seccion__h3">Directiva estructural personalizada</h3>
+          <pre class="codigo"><code>{{ codigoDirectivaEstructural }}</code></pre>
+          <div class="nota">
+            <span class="nota__icono">💡</span>
+            <p><strong>¿Cuándo crear una directiva?</strong><br>
+            Cuando el mismo comportamiento (tooltip, highlight, lazy-load, permisos)
+            se repite en varios elementos HTML. En lugar de duplicar código,
+            lo encapsulas en una directiva y la aplicas como atributo.</p>
+          </div>
+        </article>
+      }
+
+      <!-- ══════════════════════════════════════════════════════════
+           SECCIÓN 17: CHANGE DETECTION
+           ══════════════════════════════════════════════════════════ -->
+      @if (seccionActiva() === 17) {
+        <article class="seccion">
+          <div class="seccion__cabecera">
+            <span class="seccion__icono">⚙️</span>
+            <div>
+              <h2 class="seccion__titulo">Change Detection</h2>
+              <p class="seccion__subtitulo">OnPush vs Default — optimización de rendimiento</p>
+            </div>
+          </div>
+          <div class="seccion__intro">
+            <p>La <strong>detección de cambios</strong> es el proceso por el que Angular
+            compara el estado actual con el anterior y actualiza el DOM.
+            Entender cómo funciona es clave para construir apps de alto rendimiento.</p>
+          </div>
+          <h3 class="seccion__h3">Default vs OnPush</h3>
+          <pre class="codigo"><code>{{ codigoChangeDetection }}</code></pre>
+          <h3 class="seccion__h3">La regla de inmutabilidad con OnPush</h3>
+          <pre class="codigo"><code>{{ codigoOnPushRegla }}</code></pre>
+          <h3 class="seccion__h3">¿Cuándo usar OnPush?</h3>
+          <div class="tabla-wrapper">
+            <table class="tabla">
+              <thead><tr><th>Situación</th><th>Recomendación</th></tr></thead>
+              <tbody>
+                <tr><td>Componentes presentacionales (solo &#64;Input/&#64;Output)</td><td>✅ Siempre OnPush</td></tr>
+                <tr><td>Componentes con Signals</td><td>✅ OnPush (los Signals lo notifican automáticamente)</td></tr>
+                <tr><td>Componentes con estado interno complejo</td><td>⚠️ Default o gestión manual con markForCheck()</td></tr>
+                <tr><td>Componentes que usan Observables</td><td>✅ OnPush + async pipe</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="nota">
+            <span class="nota__icono">💡</span>
+            <p><strong>Regla práctica:</strong> empieza con Default para que todo funcione,
+            y cuando la app tenga problemas de rendimiento, activa OnPush en los componentes
+            presentacionales (los que solo reciben &#64;Input). Es un cambio de una línea
+            que puede mejorar el rendimiento drásticamente.</p>
+          </div>
+        </article>
+      }
+
+      <!-- ══════════════════════════════════════════════════════════
+           SECCIÓN 18: STANDALONE VS NGMODULE
+           ══════════════════════════════════════════════════════════ -->
+      @if (seccionActiva() === 18) {
+        <article class="seccion">
+          <div class="seccion__cabecera">
+            <span class="seccion__icono">📦</span>
+            <div>
+              <h2 class="seccion__titulo">Standalone vs NgModule</h2>
+              <p class="seccion__subtitulo">Evolución de Angular y por qué standalone es mejor</p>
+            </div>
+          </div>
+          <div class="seccion__intro">
+            <p>Durante años, Angular requería declarar todos los componentes en un <strong>NgModule</strong>.
+            Desde Angular 14 (y por defecto en Angular 17), los componentes pueden ser
+            <strong>standalone</strong>: gestionan sus propias dependencias sin necesitar un módulo.</p>
+          </div>
+          <h3 class="seccion__h3">El sistema antiguo — NgModule</h3>
+          <pre class="codigo codigo--antes"><code>{{ codigoNgModule }}</code></pre>
+          <h3 class="seccion__h3">El sistema actual — Standalone</h3>
+          <pre class="codigo codigo--ahora"><code>{{ codigoStandalone }}</code></pre>
+          <h3 class="seccion__h3">Comparación directa</h3>
+          <div class="tabla-wrapper">
+            <table class="tabla">
+              <thead><tr><th></th><th>NgModule ❌</th><th>Standalone ✅</th></tr></thead>
+              <tbody>
+                <tr><td>Dónde se declaran las dependencias</td><td>En el módulo (lejos del componente)</td><td>En el propio componente (junto al código)</td></tr>
+                <tr><td>Lazy loading</td><td>Requiere módulos separados</td><td>Directo con <code>loadComponent()</code></td></tr>
+                <tr><td>Testing</td><td>Necesita TestBed con módulo</td><td>Más simple, sin módulo de prueba</td></tr>
+                <tr><td>Bundle size</td><td>Peor tree-shaking</td><td>Mejor tree-shaking (bundle más pequeño)</td></tr>
+                <tr><td>Curva de aprendizaje</td><td>Alta (NgModule confunde a principiantes)</td><td>Baja (más intuitivo)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="nota">
+            <span class="nota__icono">📚</span>
+            <p><strong>¿Verás NgModule en proyectos reales?</strong> Sí. Muchos proyectos legacy
+            (anteriores a Angular 14) todavía usan NgModule. Es importante conocer ambos sistemas.
+            En proyectos nuevos, usa siempre Standalone.</p>
+          </div>
+        </article>
+      }
+
+      <!-- ══════════════════════════════════════════════════════════
+           SECCIÓN 19: BUENAS PRÁCTICAS
+           ══════════════════════════════════════════════════════════ -->
+      @if (seccionActiva() === 19) {
+        <article class="seccion">
+          <div class="seccion__cabecera">
+            <span class="seccion__icono">✅</span>
+            <div>
+              <h2 class="seccion__titulo">Buenas Prácticas</h2>
+              <p class="seccion__subtitulo">Convenciones, errores comunes y patrones</p>
+            </div>
+          </div>
+          <div class="seccion__intro">
+            <p>Las <strong>buenas prácticas</strong> son las convenciones y patrones que usa
+            la comunidad Angular para escribir código mantenible, legible y escalable.
+            Seguirlas hace que cualquier desarrollador Angular entienda tu código.</p>
+          </div>
+          <h3 class="seccion__h3">Convenciones de nombres</h3>
+          <pre class="codigo"><code>{{ codigoConvenciones }}</code></pre>
+          <h3 class="seccion__h3">Errores comunes (y cómo evitarlos)</h3>
+          <pre class="codigo"><code>{{ codigoErroresComunes }}</code></pre>
+          <h3 class="seccion__h3">Patrones de diseño en Angular</h3>
+          <pre class="codigo"><code>{{ codigoPatrones }}</code></pre>
+          <div class="nota nota--final">
+            <span class="nota__icono">🎉</span>
+            <p><strong>¡Has completado el manual!</strong><br>
+            Ahora tienes una visión completa de los 20 conceptos Angular usados en este proyecto.
+            El siguiente paso es practicar: modifica el código, añade nuevas funcionalidades,
+            y experimenta con los conceptos que has aprendido.<br><br>
+            <strong>Próximos pasos:</strong> HttpClient con una API real, Testing con Jasmine/Jest,
+            Angular Material, y despliegue en producción.</p>
+          </div>
+        </article>
+      }
+
+      <!-- NAVEGACIÓN ENTRE SECCIONES -->
+      <div class="manual__navegacion">
+        <button class="manual__btn manual__btn--anterior"
+                (click)="anterior()"
+                [disabled]="esPrimera()">
+          ← Anterior
+        </button>
+        <span class="manual__nav-info">
+          {{ seccionActualObj().icono }} {{ seccionActualObj().titulo }}
+        </span>
+        <button class="manual__btn manual__btn--siguiente"
+                (click)="siguiente()"
+                [disabled]="esUltima()">
+          Siguiente →
+        </button>
+      </div>
+
+    </main>
+  </div>
+</div>

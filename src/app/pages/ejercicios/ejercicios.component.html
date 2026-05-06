@@ -1,0 +1,183 @@
+<!-- =============================================================
+  ARCHIVO: src/app/pages/ejercicios/ejercicios.component.html
+  Página de ejercicios prácticos para la clase de Angular.
+  Estructura: índice lateral + contenido con ejercicios por sección.
+  ============================================================= -->
+
+<div class="ejercicios">
+
+  <!-- ── CABECERA ─────────────────────────────────────────── -->
+  <header class="ejercicios__header">
+    <div class="ejercicios__header-top">
+      <span class="ejercicios__badge">Práctica</span>
+      <span class="ejercicios__version">Angular 17+ · TypeScript 5</span>
+    </div>
+    <h1 class="ejercicios__titulo">Ejercicios Prácticos</h1>
+    <p class="ejercicios__descripcion">
+      20 secciones · ejercicios con código de partida, pistas y solución desplegable.
+      Trabaja en el proyecto <code>angular-demo</code> que ya tienes clonado.
+    </p>
+
+    <!-- Barra de progreso -->
+    <div class="ejercicios__progreso-wrapper">
+      <div class="ejercicios__progreso-barra">
+        <div class="ejercicios__progreso-fill" [style.width.%]="progreso"></div>
+      </div>
+      <span class="ejercicios__progreso-texto">
+        Sección {{ seccionActiva() }} de {{ secciones.length }}
+      </span>
+    </div>
+  </header>
+
+  <!-- ── LAYOUT: índice + contenido ───────────────────────── -->
+  <div class="ejercicios__layout">
+
+    <!-- ── ÍNDICE LATERAL ─────────────────────────────────── -->
+    <nav class="ejercicios__indice" aria-label="Índice de secciones">
+      <p class="ejercicios__indice-titulo">Secciones</p>
+
+      @for (seccion of secciones; track seccion.id) {
+        <button
+          class="ejercicios__indice-item"
+          [class.ejercicios__indice-item--activo]="seccionActiva() === seccion.id"
+          (click)="irA(seccion.id)"
+          [attr.aria-current]="seccionActiva() === seccion.id ? 'page' : null"
+        >
+          <span class="ejercicios__indice-icono">{{ seccion.icono }}</span>
+          <span class="ejercicios__indice-texto">
+            <span class="ejercicios__indice-num">{{ seccion.id }}.</span>
+            {{ seccion.titulo }}
+          </span>
+        </button>
+      }
+    </nav>
+
+    <!-- ── CONTENIDO PRINCIPAL ────────────────────────────── -->
+    <main class="ejercicios__contenido">
+
+      @if (seccionVisual; as seccion) {
+
+        <!-- Cabecera de la sección -->
+        <div class="seccion__cabecera">
+          <span class="seccion__icono">{{ seccion.icono }}</span>
+          <div>
+            <h2 class="seccion__titulo">{{ seccion.titulo }}</h2>
+            <p class="seccion__subtitulo">{{ seccion.descripcion }}</p>
+          </div>
+        </div>
+
+        <!-- Ejercicios de la sección -->
+        @for (ej of seccion.ejercicios; track ej.id; let ejIdx = $index) {
+
+          <article class="ejercicio">
+
+            <!-- Cabecera del ejercicio -->
+            <div class="ejercicio__header">
+              <div class="ejercicio__header-left">
+                <span class="ejercicio__num">Ejercicio {{ ejIdx + 1 }}</span>
+                <h3 class="ejercicio__titulo">{{ ej.titulo }}</h3>
+              </div>
+              <div class="ejercicio__meta">
+                <span class="ejercicio__tiempo">⏱ {{ ej.tiempo }}</span>
+                <span
+                  class="ejercicio__dificultad"
+                  [class.ejercicio__dificultad--basico]="ej.dificultad === 'Básico'"
+                  [class.ejercicio__dificultad--intermedio]="ej.dificultad === 'Intermedio'"
+                  [class.ejercicio__dificultad--avanzado]="ej.dificultad === 'Avanzado'"
+                >{{ ej.dificultad }}</span>
+              </div>
+            </div>
+
+            <!-- Descripción y objetivo -->
+            <p class="ejercicio__descripcion">{{ ej.descripcion }}</p>
+
+            <div class="ejercicio__objetivo">
+              <span class="ejercicio__objetivo-label">🎯 Objetivo:</span>
+              {{ ej.objetivo }}
+            </div>
+
+            <!-- Archivo a modificar -->
+            <div class="ejercicio__archivo">
+              <span class="ejercicio__archivo-label">📁 Archivo:</span>
+              <code>{{ ej.archivoDestino }}</code>
+            </div>
+
+            <!-- Pistas -->
+            <details class="ejercicio__pistas">
+              <summary class="ejercicio__pistas-toggle">
+                💡 Ver pistas ({{ ej.pistas.length }})
+              </summary>
+              <ul class="ejercicio__pistas-lista">
+                @for (pista of ej.pistas; track $index) {
+                  <li class="ejercicio__pista">{{ pista }}</li>
+                }
+              </ul>
+            </details>
+
+            <!-- Código de partida -->
+            <div class="ejercicio__bloque">
+              <div class="ejercicio__bloque-header">
+                <span class="ejercicio__bloque-label ejercicio__bloque-label--partida">
+                  📝 Código de partida — completa los ❓
+                </span>
+              </div>
+              <pre class="codigo codigo--partida"><code>{{ ej.codigoPartida }}</code></pre>
+            </div>
+
+            <!-- Solución desplegable -->
+            <div class="ejercicio__solucion-wrapper">
+              <button
+                class="ejercicio__solucion-btn"
+                (click)="toggleSolucion(seccion.id + '-' + ej.id)"
+              >
+                @if (estaVisible(seccion.id + '-' + ej.id)) {
+                  🙈 Ocultar solución
+                } @else {
+                  ✅ Ver solución
+                }
+              </button>
+
+              @if (estaVisible(seccion.id + '-' + ej.id)) {
+                <div class="ejercicio__solucion">
+                  <div class="ejercicio__bloque-header">
+                    <span class="ejercicio__bloque-label ejercicio__bloque-label--solucion">
+                      ✅ Solución comentada
+                    </span>
+                  </div>
+                  <pre class="codigo codigo--solucion"><code>{{ ej.solucion }}</code></pre>
+                </div>
+              }
+            </div>
+
+          </article>
+
+        }
+
+        <!-- Navegación entre secciones -->
+        <nav class="ejercicios__navegacion" aria-label="Navegación entre secciones">
+          <button
+            class="ejercicios__btn"
+            [disabled]="seccionActiva() === 1"
+            (click)="irA(seccionActiva() - 1)"
+          >
+            ← Anterior
+          </button>
+
+          <span class="ejercicios__nav-info">
+            {{ seccion.icono }} {{ seccion.titulo }}
+          </span>
+
+          <button
+            class="ejercicios__btn ejercicios__btn--siguiente"
+            [disabled]="seccionActiva() === secciones.length"
+            (click)="irA(seccionActiva() + 1)"
+          >
+            Siguiente →
+          </button>
+        </nav>
+
+      }
+
+    </main>
+  </div>
+</div>

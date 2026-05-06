@@ -1,0 +1,213 @@
+<!-- =============================================================
+     ARCHIVO: src/app/components/header/header.component.html
+     =============================================================
+
+     ¿QUÉ ES ESTE ARCHIVO?
+     Es el TEMPLATE del componente HeaderComponent.
+     Contiene el HTML que Angular renderizará cuando encuentre <app-header />.
+
+     ¿POR QUÉ UN ARCHIVO .html SEPARADO?
+     1. Mejor experiencia de desarrollo: el editor reconoce el archivo como HTML
+        y activa el autocompletado, resaltado de sintaxis y validación HTML.
+     2. Separación de responsabilidades:
+        - .ts  → lógica (TypeScript)
+        - .html → estructura (HTML + directivas Angular)
+        - .css  → presentación (CSS)
+     3. Más legible en proyectos grandes: no mezclas 3 lenguajes en un archivo.
+     4. Estándar en proyectos profesionales Angular.
+
+     SINTAXIS ESPECIAL DE ANGULAR EN TEMPLATES:
+     - {{ expresión }}          → Interpolación: muestra el valor de una expresión
+     - [propiedad]="expresión"  → Property binding: enlaza una propiedad HTML
+     - (evento)="método()"      → Event binding: escucha un evento del DOM
+     - [(ngModel)]="propiedad"  → Two-way binding: bidireccional (formularios)
+     - @if (condición) { }      → Control de flujo condicional (Angular 17+)
+     - @for (item of lista) { } → Control de flujo iterativo (Angular 17+)
+     ============================================================= -->
+
+<header class="header">
+
+  <!-- ============================================================
+       SECCIÓN 1: BRAND (Logo + Nombre)
+       ============================================================ -->
+  <div class="header__brand">
+
+    <a routerLink="/" class="header__logo">
+      <!--
+        routerLink="/"
+        ↑ DIRECTIVA routerLink de Angular Router.
+           Convierte este <a> en un enlace de navegación SPA.
+
+           DIFERENCIA CLAVE con href:
+           href="/"    → Recarga la página completa (petición HTTP al servidor)
+           routerLink="/" → Navegación interna sin recargar (JavaScript)
+
+           En una SPA (Single Page Application), NUNCA usamos href para
+           navegar entre páginas de la app. Solo routerLink.
+
+           href sí se usa para: enlaces externos, descargas, mailto:, etc.
+      -->
+      <span class="header__icon">⚡</span>
+      <span class="header__title">TaskMaster</span>
+    </a>
+
+    <span class="header__subtitle">Angular 17 Demo</span>
+    <!--
+      Este <span> es solo texto estático.
+      No tiene directivas Angular → es HTML puro.
+      Los estilos están en header.component.css.
+    -->
+
+  </div>
+
+  <!-- ============================================================
+       SECCIÓN 2: NAVEGACIÓN
+       ============================================================ -->
+  <nav class="header__nav">
+    <!--
+      <nav> es un elemento semántico HTML5.
+      Indica que este bloque contiene enlaces de navegación principal.
+      Mejora la accesibilidad (lectores de pantalla lo anuncian como "navegación").
+    -->
+
+    <!-- ENLACE: INICIO -->
+    <a routerLink="/"
+       routerLinkActive="header__nav-link--active"
+       [routerLinkActiveOptions]="{ exact: true }"
+       class="header__nav-link">
+      <!--
+        routerLinkActive="header__nav-link--active"
+        ↑ DIRECTIVA routerLinkActive.
+           Añade la clase CSS "header__nav-link--active" automáticamente
+           cuando la URL actual coincide con routerLink="/".
+
+           Sin routerLinkActive, tendríamos que hacer esto manualmente:
+           [class.active]="router.url === '/'"
+
+        [routerLinkActiveOptions]="{ exact: true }"
+        ↑ Opción de coincidencia exacta.
+           Sin esto, el enlace "/" estaría activo en TODAS las rutas
+           porque todas empiezan por "/".
+           Con exact: true → solo activo cuando la URL es exactamente "/".
+
+        Los [] en [routerLinkActiveOptions] indican PROPERTY BINDING:
+        estamos pasando un OBJETO JavaScript { exact: true },
+        no un string. Sin los [], Angular lo trataría como string literal.
+      -->
+      Inicio
+    </a>
+
+    <!-- ENLACE: TAREAS (con badge de contador) -->
+    <a routerLink="/tasks"
+       routerLinkActive="header__nav-link--active"
+       class="header__nav-link">
+      Tareas
+
+      @if (taskService.tareasPendientes() > 0) {
+        <!--
+          @if — NUEVA SINTAXIS DE CONTROL DE FLUJO (Angular 17+)
+          Reemplaza a la directiva *ngIf de versiones anteriores.
+
+          ANTES (Angular < 17):
+          <span *ngIf="taskService.tareasPendientes() > 0" class="header__badge">
+
+          AHORA (Angular 17+):
+          @if (taskService.tareasPendientes() > 0) { <span>... }
+
+          Ventajas del nuevo @if:
+          - Más legible (similar a if en TypeScript/JavaScript)
+          - Mejor rendimiento (no necesita directiva estructural)
+          - Soporta @else y @else if nativamente
+
+          taskService.tareasPendientes()
+          ↑ Llamamos al computed signal del servicio.
+             Los () son OBLIGATORIOS porque los signals son funciones getter.
+             Sin los (): taskService.tareasPendientes → referencia a la función
+             Con los (): taskService.tareasPendientes() → valor actual del signal
+        -->
+        <span class="header__badge">{{ taskService.tareasPendientes() }}</span>
+        <!--
+          {{ taskService.tareasPendientes() }}
+          ↑ INTERPOLACIÓN: muestra el valor de la expresión como texto.
+             Angular evalúa la expresión y la convierte a string.
+             Se actualiza automáticamente cuando cambia el signal.
+
+             Equivalente en React: {taskService.tareasPendientes()}
+             Equivalente en Vue: {{ taskService.tareasPendientes() }}
+        -->
+      }
+    </a>
+
+    <!-- ENLACE: ACERCA DE -->
+    <a routerLink="/about"
+       routerLinkActive="header__nav-link--active"
+       class="header__nav-link">
+      Acerca de
+    </a>
+
+    <!-- ENLACE: MANUAL PEDAGÓGICO -->
+    <a routerLink="/manual"
+       routerLinkActive="header__nav-link--active"
+       class="header__nav-link header__nav-link--manual">
+      <!--
+        Este enlace lleva a la guía pedagógica del proyecto.
+        Usa la misma directiva routerLink y routerLinkActive que los demás.
+        La clase extra header__nav-link--manual le da un estilo diferenciado
+        para que destaque visualmente como recurso de aprendizaje.
+      -->
+      📘 Manual
+    </a>
+
+    <!-- ENLACE: EJERCICIOS PRÁCTICOS -->
+    <a routerLink="/ejercicios"
+       routerLinkActive="header__nav-link--active"
+       class="header__nav-link header__nav-link--ejercicios">
+      <!--
+        Enlace a la página de ejercicios prácticos.
+        La clase header__nav-link--ejercicios le da un color verde
+        para diferenciarlo del manual (azul/dorado).
+      -->
+      🏋️ Ejercicios
+    </a>
+
+    <!-- ENLACE: HERRAMIENTAS -->
+    <a routerLink="/herramientas"
+       routerLinkActive="header__nav-link--active"
+       class="header__nav-link header__nav-link--herramientas">
+      <!--
+        Enlace a la guía de herramientas: comandos ng/npm/git y extensiones VS Code.
+        La clase header__nav-link--herramientas le da un color naranja
+        para diferenciarlo visualmente del manual y los ejercicios.
+      -->
+      🛠️ Herramientas
+    </a>
+
+  </nav>
+
+  <!-- ============================================================
+       SECCIÓN 3: ESTADÍSTICAS EN TIEMPO REAL
+       ============================================================ -->
+  <div class="header__stats">
+    <!--
+      Estas estadísticas se actualizan AUTOMÁTICAMENTE.
+      No necesitamos hacer nada especial: Angular detecta que
+      el template usa signals del servicio y re-renderiza
+      solo esta parte cuando cambian los valores.
+
+      Esto es la REACTIVIDAD de Angular Signals:
+      - taskService.tareasCompletadas() → computed signal
+      - taskService.totalTareas() → computed signal
+      - Cuando se añade/completa/elimina una tarea → signals cambian
+        → Angular re-renderiza solo las partes afectadas del DOM
+    -->
+    <span class="header__stat">
+      ✅ {{ taskService.tareasCompletadas() }}/{{ taskService.totalTareas() }}
+      <!--
+        Podemos usar múltiples interpolaciones en el mismo elemento.
+        Angular las evalúa de forma independiente.
+        El resultado: "✅ 3/7" (3 completadas de 7 totales)
+      -->
+    </span>
+  </div>
+
+</header>

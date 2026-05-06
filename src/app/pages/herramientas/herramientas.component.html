@@ -1,0 +1,618 @@
+<!-- =============================================================
+     ARCHIVO: src/app/pages/herramientas/herramientas.component.html
+     Guía de herramientas: comandos Angular/npm y extensiones VS Code.
+     ============================================================= -->
+
+<div class="herramientas">
+
+  <!-- ── Cabecera ─────────────────────────────────────────────── -->
+  <header class="herramientas__header">
+    <div class="herramientas__header-top">
+      <span class="herramientas__badge">🛠️ Referencia</span>
+      <span class="herramientas__version">Angular 17+ · VS Code</span>
+    </div>
+    <h1 class="herramientas__titulo">Herramientas del Desarrollador Angular</h1>
+    <p class="herramientas__descripcion">
+      Comandos esenciales de <code>ng</code>, <code>npm</code> y <code>git</code>,
+      más las extensiones de VS Code imprescindibles para desarrollar con Angular de forma profesional.
+    </p>
+    <div class="herramientas__stats">
+      <span class="herramientas__stat">⚡ 40+ comandos</span>
+      <span class="herramientas__stat">💻 14 extensiones</span>
+      <span class="herramientas__stat">⌨️ 33 atajos de teclado</span>
+    </div>
+  </header>
+
+  <!-- ── Layout: índice + contenido ──────────────────────────── -->
+  <div class="herramientas__layout">
+
+    <!-- Índice lateral -->
+    <nav class="herramientas__indice">
+      <p class="herramientas__indice-titulo">Secciones</p>
+      @for (seccion of secciones; track seccion.id) {
+        <button
+          class="herramientas__indice-item"
+          [class.herramientas__indice-item--activo]="seccionActiva() === seccion.id"
+          (click)="cambiarSeccion(seccion.id)">
+          <span class="herramientas__indice-icono">{{ seccion.icono }}</span>
+          <span class="herramientas__indice-texto">{{ seccion.titulo }}</span>
+        </button>
+      }
+    </nav>
+
+    <!-- Contenido principal -->
+    <main class="herramientas__contenido">
+
+      <!-- ══════════════════════════════════════════════════════
+           SECCIÓN 1: Instalación y Setup
+           ══════════════════════════════════════════════════════ -->
+      @if (seccionActiva() === 'instalacion') {
+        <section class="seccion">
+          <div class="seccion__cabecera">
+            <span class="seccion__icono">⚙️</span>
+            <div>
+              <h2 class="seccion__titulo">Instalación y Setup</h2>
+              <p class="seccion__subtitulo">Preparar el entorno de desarrollo para Angular</p>
+            </div>
+          </div>
+
+          <div class="seccion__intro">
+            <p>Antes de crear proyectos Angular necesitas tener instalados <strong>Node.js</strong> (que incluye npm)
+            y el <strong>Angular CLI</strong>. El CLI es la herramienta de línea de comandos oficial de Angular.</p>
+          </div>
+
+          <div class="requisitos">
+            <div class="requisito">
+              <span class="requisito__icono">🟢</span>
+              <div>
+                <div class="requisito__nombre">Node.js 18+</div>
+                <div class="requisito__url">Descargar en: nodejs.org</div>
+              </div>
+            </div>
+            <div class="requisito">
+              <span class="requisito__icono">🔵</span>
+              <div>
+                <div class="requisito__nombre">npm (incluido con Node)</div>
+                <div class="requisito__url">Se instala automáticamente con Node.js</div>
+              </div>
+            </div>
+            <div class="requisito">
+              <span class="requisito__icono">🔴</span>
+              <div>
+                <div class="requisito__nombre">Angular CLI</div>
+                <div class="requisito__url">npm install -g &#64;angular/cli</div>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="seccion__h3">Comandos de verificación e instalación</h3>
+          @for (cmd of cmdInstalacion; track cmd.cmd) {
+            <div class="comando" [class.comando--peligroso]="cmd.peligroso">
+              <div class="comando__cabecera">
+                <code class="comando__cmd">{{ cmd.cmd }}</code>
+                @if (cmd.peligroso) {
+                  <span class="comando__badge comando__badge--peligroso">⚠️ Cuidado</span>
+                }
+              </div>
+              <p class="comando__descripcion">{{ cmd.descripcion }}</p>
+              @if (cmd.ejemplo) {
+                <div class="comando__ejemplo">
+                  <span class="comando__ejemplo-label">Ejemplo:</span>
+                  <code>{{ cmd.ejemplo }}</code>
+                </div>
+              }
+            </div>
+          }
+        </section>
+      }
+
+      <!-- ══════════════════════════════════════════════════════
+           SECCIÓN 2: ng new
+           ══════════════════════════════════════════════════════ -->
+      @if (seccionActiva() === 'ng-new') {
+        <section class="seccion">
+          <div class="seccion__cabecera">
+            <span class="seccion__icono">🆕</span>
+            <div>
+              <h2 class="seccion__titulo">Crear Proyectos (ng new)</h2>
+              <p class="seccion__subtitulo">Scaffolding de nuevos proyectos Angular</p>
+            </div>
+          </div>
+
+          <div class="seccion__intro">
+            <p><code>ng new</code> genera toda la estructura inicial de un proyecto Angular: carpetas, archivos de configuración,
+            dependencias y el primer componente. Es el punto de partida de cualquier aplicación Angular.</p>
+          </div>
+
+          @for (cmd of cmdNgNew; track cmd.cmd) {
+            <div class="comando">
+              <div class="comando__cabecera">
+                <code class="comando__cmd">{{ cmd.cmd }}</code>
+              </div>
+              <p class="comando__descripcion">{{ cmd.descripcion }}</p>
+              @if (cmd.ejemplo) {
+                <div class="comando__ejemplo">
+                  <span class="comando__ejemplo-label">Ejemplo:</span>
+                  <code>{{ cmd.ejemplo }}</code>
+                </div>
+              }
+            </div>
+          }
+
+          <div class="nota">
+            <span class="nota__icono">💡</span>
+            <p>Después de <code>ng new</code>, Angular ya crea un proyecto que compila y funciona.
+            Puedes entrar a la carpeta y ejecutar <code>ng serve</code> inmediatamente.</p>
+          </div>
+        </section>
+      }
+
+      <!-- ══════════════════════════════════════════════════════
+           SECCIÓN 3: ng generate
+           ══════════════════════════════════════════════════════ -->
+      @if (seccionActiva() === 'ng-generate') {
+        <section class="seccion">
+          <div class="seccion__cabecera">
+            <span class="seccion__icono">🧩</span>
+            <div>
+              <h2 class="seccion__titulo">Generar Código (ng generate)</h2>
+              <p class="seccion__subtitulo">Scaffolding de componentes, servicios, pipes, guards y más</p>
+            </div>
+          </div>
+
+          <div class="seccion__intro">
+            <p><code>ng generate</code> (o <code>ng g</code>) crea automáticamente los archivos necesarios para
+            cada elemento de Angular, siguiendo las convenciones de nomenclatura y estructura del framework.
+            Ahorra tiempo y evita errores de configuración.</p>
+          </div>
+
+          <div class="tabla-wrapper">
+            <table class="tabla">
+              <thead>
+                <tr>
+                  <th>Tipo</th>
+                  <th>Comando corto</th>
+                  <th>Archivos generados</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Componente</td><td><code>ng g c nombre</code></td><td>.ts + .html + .css + .spec.ts</td></tr>
+                <tr><td>Servicio</td><td><code>ng g s nombre</code></td><td>.ts + .spec.ts</td></tr>
+                <tr><td>Pipe</td><td><code>ng g p nombre</code></td><td>.ts + .spec.ts</td></tr>
+                <tr><td>Guard</td><td><code>ng g guard nombre</code></td><td>.ts + .spec.ts</td></tr>
+                <tr><td>Directiva</td><td><code>ng g d nombre</code></td><td>.ts + .spec.ts</td></tr>
+                <tr><td>Interfaz</td><td><code>ng g i nombre</code></td><td>.ts</td></tr>
+                <tr><td>Enum</td><td><code>ng g e nombre</code></td><td>.ts</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          @for (cmd of cmdNgGenerate; track cmd.cmd) {
+            <div class="comando">
+              <div class="comando__cabecera">
+                <code class="comando__cmd">{{ cmd.cmd }}</code>
+                <span class="comando__badge" [class.comando__badge--componente]="cmd.categoria === 'componente'"
+                      [class.comando__badge--servicio]="cmd.categoria === 'servicio'"
+                      [class.comando__badge--pipe]="cmd.categoria === 'pipe'"
+                      [class.comando__badge--guard]="cmd.categoria === 'guard'">
+                  {{ cmd.categoria }}
+                </span>
+              </div>
+              <p class="comando__descripcion">{{ cmd.descripcion }}</p>
+              @if (cmd.ejemplo) {
+                <div class="comando__ejemplo">
+                  <span class="comando__ejemplo-label">Ejemplo:</span>
+                  <code>{{ cmd.ejemplo }}</code>
+                </div>
+              }
+            </div>
+          }
+        </section>
+      }
+
+      <!-- ══════════════════════════════════════════════════════
+           SECCIÓN 4: ng serve
+           ══════════════════════════════════════════════════════ -->
+      @if (seccionActiva() === 'ng-serve') {
+        <section class="seccion">
+          <div class="seccion__cabecera">
+            <span class="seccion__icono">🚀</span>
+            <div>
+              <h2 class="seccion__titulo">Servidor de Desarrollo (ng serve)</h2>
+              <p class="seccion__subtitulo">Ejecutar y probar la aplicación en local</p>
+            </div>
+          </div>
+
+          <div class="seccion__intro">
+            <p><code>ng serve</code> compila la aplicación y la sirve en <strong>http://localhost:4200</strong>.
+            Incluye <strong>Hot Module Replacement (HMR)</strong>: cuando guardas un archivo, el navegador
+            se actualiza automáticamente sin perder el estado de la aplicación.</p>
+          </div>
+
+          @for (cmd of cmdNgServe; track cmd.cmd) {
+            <div class="comando">
+              <div class="comando__cabecera">
+                <code class="comando__cmd">{{ cmd.cmd }}</code>
+              </div>
+              <p class="comando__descripcion">{{ cmd.descripcion }}</p>
+            </div>
+          }
+
+          <div class="nota">
+            <span class="nota__icono">⚡</span>
+            <p>El servidor de desarrollo NO es para producción. Solo sirve para desarrollar y probar.
+            Para producción usa <code>ng build --configuration production</code>.</p>
+          </div>
+        </section>
+      }
+
+      <!-- ══════════════════════════════════════════════════════
+           SECCIÓN 5: ng build
+           ══════════════════════════════════════════════════════ -->
+      @if (seccionActiva() === 'ng-build') {
+        <section class="seccion">
+          <div class="seccion__cabecera">
+            <span class="seccion__icono">🏗️</span>
+            <div>
+              <h2 class="seccion__titulo">Build y Producción (ng build)</h2>
+              <p class="seccion__subtitulo">Compilar la aplicación para desplegarla</p>
+            </div>
+          </div>
+
+          <div class="seccion__intro">
+            <p><code>ng build</code> compila TypeScript a JavaScript, procesa los templates, optimiza los estilos
+            y genera los archivos finales en la carpeta <code>dist/</code>. Esos archivos son los que se suben al servidor.</p>
+          </div>
+
+          @for (cmd of cmdNgBuild; track cmd.cmd) {
+            <div class="comando">
+              <div class="comando__cabecera">
+                <code class="comando__cmd">{{ cmd.cmd }}</code>
+              </div>
+              <p class="comando__descripcion">{{ cmd.descripcion }}</p>
+            </div>
+          }
+
+          <h3 class="seccion__h3">¿Qué hace el build de producción?</h3>
+          <div class="proceso-build">
+            <div class="proceso-paso">
+              <span class="proceso-paso__num">1</span>
+              <div>
+                <div class="proceso-paso__titulo">Compilación TypeScript</div>
+                <div class="proceso-paso__desc">.ts → .js (transpilación)</div>
+              </div>
+            </div>
+            <div class="proceso-paso">
+              <span class="proceso-paso__num">2</span>
+              <div>
+                <div class="proceso-paso__titulo">Tree Shaking</div>
+                <div class="proceso-paso__desc">Elimina el código que no se usa</div>
+              </div>
+            </div>
+            <div class="proceso-paso">
+              <span class="proceso-paso__num">3</span>
+              <div>
+                <div class="proceso-paso__titulo">Minificación</div>
+                <div class="proceso-paso__desc">Comprime JS y CSS (elimina espacios, acorta nombres)</div>
+              </div>
+            </div>
+            <div class="proceso-paso">
+              <span class="proceso-paso__num">4</span>
+              <div>
+                <div class="proceso-paso__titulo">Bundling</div>
+                <div class="proceso-paso__desc">Agrupa los archivos en chunks optimizados</div>
+              </div>
+            </div>
+            <div class="proceso-paso">
+              <span class="proceso-paso__num">5</span>
+              <div>
+                <div class="proceso-paso__titulo">Hash en nombres</div>
+                <div class="proceso-paso__desc">main.abc123.js — evita problemas de caché</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      }
+
+      <!-- ══════════════════════════════════════════════════════
+           SECCIÓN 6: ng test
+           ══════════════════════════════════════════════════════ -->
+      @if (seccionActiva() === 'ng-test') {
+        <section class="seccion">
+          <div class="seccion__cabecera">
+            <span class="seccion__icono">🧪</span>
+            <div>
+              <h2 class="seccion__titulo">Testing (ng test)</h2>
+              <p class="seccion__subtitulo">Ejecutar tests unitarios y E2E</p>
+            </div>
+          </div>
+
+          <div class="seccion__intro">
+            <p>Angular incluye <strong>Karma</strong> como test runner y <strong>Jasmine</strong> como framework de testing.
+            Los archivos de test tienen la extensión <code>.spec.ts</code> y se crean automáticamente con <code>ng generate</code>.</p>
+          </div>
+
+          @for (cmd of cmdNgTest; track cmd.cmd) {
+            <div class="comando">
+              <div class="comando__cabecera">
+                <code class="comando__cmd">{{ cmd.cmd }}</code>
+              </div>
+              <p class="comando__descripcion">{{ cmd.descripcion }}</p>
+            </div>
+          }
+
+          <div class="nota">
+            <span class="nota__icono">💡</span>
+            <p>Los archivos <code>.spec.ts</code> contienen los tests del componente/servicio correspondiente.
+            Por convención, se colocan en la misma carpeta que el archivo que testean.</p>
+          </div>
+        </section>
+      }
+
+      <!-- ══════════════════════════════════════════════════════
+           SECCIÓN 7: npm
+           ══════════════════════════════════════════════════════ -->
+      @if (seccionActiva() === 'npm') {
+        <section class="seccion">
+          <div class="seccion__cabecera">
+            <span class="seccion__icono">📦</span>
+            <div>
+              <h2 class="seccion__titulo">Comandos npm</h2>
+              <p class="seccion__subtitulo">Gestión de dependencias y scripts del proyecto</p>
+            </div>
+          </div>
+
+          <div class="seccion__intro">
+            <p><strong>npm</strong> (Node Package Manager) gestiona las dependencias del proyecto.
+            Todas las librerías que usa tu proyecto se definen en <code>package.json</code>
+            y se instalan en la carpeta <code>node_modules/</code>.</p>
+          </div>
+
+          @for (cmd of cmdNpm; track cmd.cmd) {
+            <div class="comando" [class.comando--peligroso]="cmd.peligroso">
+              <div class="comando__cabecera">
+                <code class="comando__cmd">{{ cmd.cmd }}</code>
+                @if (cmd.peligroso) {
+                  <span class="comando__badge comando__badge--peligroso">⚠️ Cuidado</span>
+                }
+              </div>
+              <p class="comando__descripcion">{{ cmd.descripcion }}</p>
+              @if (cmd.ejemplo) {
+                <div class="comando__ejemplo">
+                  <span class="comando__ejemplo-label">Ejemplo:</span>
+                  <code>{{ cmd.ejemplo }}</code>
+                </div>
+              }
+            </div>
+          }
+
+          <div class="nota">
+            <span class="nota__icono">🚫</span>
+            <p>Nunca subas la carpeta <code>node_modules/</code> a Git. Debe estar en el <code>.gitignore</code>.
+            Cualquier persona puede regenerarla con <code>npm install</code>.</p>
+          </div>
+        </section>
+      }
+
+      <!-- ══════════════════════════════════════════════════════
+           SECCIÓN 8: Git
+           ══════════════════════════════════════════════════════ -->
+      @if (seccionActiva() === 'git') {
+        <section class="seccion">
+          <div class="seccion__cabecera">
+            <span class="seccion__icono">🔀</span>
+            <div>
+              <h2 class="seccion__titulo">Git Esencial</h2>
+              <p class="seccion__subtitulo">Control de versiones para tu código</p>
+            </div>
+          </div>
+
+          <div class="seccion__intro">
+            <p><strong>Git</strong> es el sistema de control de versiones más usado del mundo.
+            Permite guardar el historial de cambios, trabajar en equipo y revertir errores.
+            <strong>GitHub</strong> es una plataforma web para alojar repositorios Git.</p>
+          </div>
+
+          <h3 class="seccion__h3">Flujo de trabajo básico</h3>
+          <div class="flujo-git">
+            <div class="flujo-git__paso">
+              <span class="flujo-git__num">1</span>
+              <code class="flujo-git__cmd">git status</code>
+              <span class="flujo-git__desc">Ver qué cambió</span>
+            </div>
+            <div class="flujo-git__flecha">→</div>
+            <div class="flujo-git__paso">
+              <span class="flujo-git__num">2</span>
+              <code class="flujo-git__cmd">git add .</code>
+              <span class="flujo-git__desc">Preparar cambios</span>
+            </div>
+            <div class="flujo-git__flecha">→</div>
+            <div class="flujo-git__paso">
+              <span class="flujo-git__num">3</span>
+              <code class="flujo-git__cmd">git commit -m "..."</code>
+              <span class="flujo-git__desc">Guardar snapshot</span>
+            </div>
+            <div class="flujo-git__flecha">→</div>
+            <div class="flujo-git__paso">
+              <span class="flujo-git__num">4</span>
+              <code class="flujo-git__cmd">git push</code>
+              <span class="flujo-git__desc">Subir a GitHub</span>
+            </div>
+          </div>
+
+          @for (cmd of cmdGit; track cmd.cmd) {
+            <div class="comando">
+              <div class="comando__cabecera">
+                <code class="comando__cmd">{{ cmd.cmd }}</code>
+                <span class="comando__badge">{{ cmd.categoria }}</span>
+              </div>
+              <p class="comando__descripcion">{{ cmd.descripcion }}</p>
+              @if (cmd.ejemplo) {
+                <div class="comando__ejemplo">
+                  <span class="comando__ejemplo-label">Ejemplo:</span>
+                  <code>{{ cmd.ejemplo }}</code>
+                </div>
+              }
+            </div>
+          }
+        </section>
+      }
+
+      <!-- ══════════════════════════════════════════════════════
+           SECCIÓN 9: Extensiones VS Code
+           ══════════════════════════════════════════════════════ -->
+      @if (seccionActiva() === 'vscode') {
+        <section class="seccion">
+          <div class="seccion__cabecera">
+            <span class="seccion__icono">💻</span>
+            <div>
+              <h2 class="seccion__titulo">Extensiones de VS Code</h2>
+              <p class="seccion__subtitulo">Las extensiones imprescindibles para desarrollar con Angular</p>
+            </div>
+          </div>
+
+          <div class="seccion__intro">
+            <p>VS Code es el editor más usado para Angular. Con las extensiones correctas se convierte en
+            un IDE completo: autocompletado inteligente, detección de errores en tiempo real,
+            formateo automático y mucho más.</p>
+          </div>
+
+          <h3 class="seccion__h3">Instalar todas de una vez</h3>
+          <pre class="codigo"><code [innerText]="codigoInstalarExtensiones"></code></pre>
+
+          <h3 class="seccion__h3">⭐ Imprescindibles</h3>
+          @for (ext of extensiones; track ext.id) {
+            @if (ext.imprescindible) {
+              <div class="extension extension--imprescindible">
+                <div class="extension__cabecera">
+                  <span class="extension__icono">{{ ext.icono }}</span>
+                  <div class="extension__info">
+                    <div class="extension__nombre">{{ ext.nombre }}</div>
+                    <div class="extension__autor">por {{ ext.autor }}</div>
+                  </div>
+                  <span class="extension__badge extension__badge--imprescindible">⭐ Imprescindible</span>
+                </div>
+                <p class="extension__descripcion">{{ ext.descripcion }}</p>
+                <div class="extension__id">
+                  <span class="extension__id-label">ID:</span>
+                  <code>{{ ext.id }}</code>
+                </div>
+              </div>
+            }
+          }
+
+          <h3 class="seccion__h3">👍 Muy recomendadas</h3>
+          @for (ext of extensiones; track ext.id) {
+            @if (!ext.imprescindible) {
+              <div class="extension">
+                <div class="extension__cabecera">
+                  <span class="extension__icono">{{ ext.icono }}</span>
+                  <div class="extension__info">
+                    <div class="extension__nombre">{{ ext.nombre }}</div>
+                    <div class="extension__autor">por {{ ext.autor }}</div>
+                  </div>
+                </div>
+                <p class="extension__descripcion">{{ ext.descripcion }}</p>
+                <div class="extension__id">
+                  <span class="extension__id-label">ID:</span>
+                  <code>{{ ext.id }}</code>
+                </div>
+              </div>
+            }
+          }
+
+          <h3 class="seccion__h3">Configuración recomendada (settings.json)</h3>
+          <pre class="codigo"><code [innerText]="codigoSettingsJson"></code></pre>
+        </section>
+      }
+
+      <!-- ══════════════════════════════════════════════════════
+           SECCIÓN 10: Atajos de teclado
+           ══════════════════════════════════════════════════════ -->
+      @if (seccionActiva() === 'atajos') {
+        <section class="seccion">
+          <div class="seccion__cabecera">
+            <span class="seccion__icono">⌨️</span>
+            <div>
+              <h2 class="seccion__titulo">Atajos de Teclado VS Code</h2>
+              <p class="seccion__subtitulo">Los atajos que más tiempo te ahorran cada día</p>
+            </div>
+          </div>
+
+          <div class="seccion__intro">
+            <p>Dominar los atajos de teclado multiplica tu velocidad de programación.
+            No hace falta aprenderlos todos de golpe: empieza con los de edición básica
+            y ve añadiendo los demás poco a poco.</p>
+          </div>
+
+          <h3 class="seccion__h3">✏️ Edición de código</h3>
+          <div class="tabla-wrapper">
+            <table class="tabla">
+              <thead>
+                <tr>
+                  <th>Atajo</th>
+                  <th>Acción</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (a of atajosEdicion; track a.atajo) {
+                  <tr>
+                    <td><kbd class="kbd">{{ a.atajo }}</kbd></td>
+                    <td>{{ a.accion }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="seccion__h3">🗂️ Navegación y paneles</h3>
+          <div class="tabla-wrapper">
+            <table class="tabla">
+              <thead>
+                <tr>
+                  <th>Atajo</th>
+                  <th>Acción</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (a of atajosNavegacion; track a.atajo) {
+                  <tr>
+                    <td><kbd class="kbd">{{ a.atajo }}</kbd></td>
+                    <td>{{ a.accion }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="seccion__h3">🔍 Código inteligente</h3>
+          <div class="tabla-wrapper">
+            <table class="tabla">
+              <thead>
+                <tr>
+                  <th>Atajo</th>
+                  <th>Acción</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (a of atajosCodigo; track a.atajo) {
+                  <tr>
+                    <td><kbd class="kbd">{{ a.atajo }}</kbd></td>
+                    <td>{{ a.accion }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+
+          <div class="nota nota--final">
+            <span class="nota__icono">💡</span>
+            <p>Puedes ver y personalizar TODOS los atajos en VS Code con <kbd class="kbd">Ctrl + K, Ctrl + S</kbd>.
+            También puedes buscar cualquier comando con <kbd class="kbd">Ctrl + Shift + P</kbd>.</p>
+          </div>
+        </section>
+      }
+
+    </main>
+  </div>
+</div>

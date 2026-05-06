@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <!--
+    ¿QUÉ ES ESTE ARCHIVO?
+    Este es el ÚNICO HTML que el servidor envía al navegador.
+    Angular carga aquí y luego gestiona toda la navegación en el cliente.
+    Por eso se llama SPA (Single Page Application).
+
+    Cuando el usuario va a /tasks, el servidor sigue devolviendo ESTE mismo HTML.
+    Angular lee la URL y renderiza el componente correcto.
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TaskMaster — Angular 17 Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <app-root></app-root>
+  <!--
+    ↑ Este es el selector del AppComponent: selector: 'app-root'
+    Angular monta toda la aplicación aquí.
+    Al cargar, este tag vacío se reemplaza con el template del AppComponent.
+
+    Proceso de arranque:
+    1. El navegador carga index.html
+    2. Carga los scripts de Angular (compilados por Vite/Webpack)
+    3. Angular ejecuta main.ts → bootstrapApplication(AppComponent)
+    4. Angular busca <app-root> en el DOM y renderiza AppComponent
+    5. AppComponent renderiza Header + RouterOutlet
+    6. RouterOutlet renderiza el componente de la ruta actual
+  -->
+</body>
+</html>

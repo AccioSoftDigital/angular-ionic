@@ -1,0 +1,29 @@
+# Dependencias de Node.js
+node_modules/
+
+# Archivos de build compilados
+dist/
+
+# Cache del Angular CLI
+.angular/
+
+# Archivos de entorno (no subir credenciales)
+.env
+.env.local
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+
+# IDEs y editores
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Logs
+*.log
+npm-debug.log*
+
+# Lock files (opcional: algunos equipos sí los suben)
+# package-lock.json

@@ -1,0 +1,275 @@
+<!-- =============================================================
+     ARCHIVO: src/app/components/task-card/task-card.component.html
+     =============================================================
+
+     ¿QUÉ ES ESTE ARCHIVO?
+     Es el template del componente TaskCardComponent.
+     Muestra la tarjeta visual de una tarea individual.
+
+     DATOS QUE RECIBE (desde el padre via @Input):
+     - tarea: Task → el objeto con todos los datos de la tarea
+
+     EVENTOS QUE EMITE (al padre via @Output):
+     - toggleCompletada → cuando el usuario marca/desmarca la tarea
+     - eliminarTarea → cuando el usuario elimina la tarea
+
+     FLUJO DE DATOS (unidireccional en Angular):
+     Padre (tasks.component) → [tarea]="item" → TaskCard
+     TaskCard → (toggleCompletada)="onToggle($event)" → Padre
+
+     SINTAXIS ANGULAR USADA EN ESTE TEMPLATE:
+     - [class.nombre]="condición"  → clase CSS condicional
+     - {{ expresión }}             → interpolación de texto
+     - | pipe                      → transformación de datos
+     - @if (condición) { }         → renderizado condicional
+     - @for (item of lista) { }    → renderizado de listas
+     - (click)="método()"          → event binding
+     - [routerLink]="expresión"    → enlace dinámico
+     ============================================================= -->
+
+<div class="task-card"
+     [class.task-card--completada]="tarea.completada"
+     [class.task-card--alta]="tarea.prioridad === 'alta' && !tarea.completada">
+  <!--
+    [class.task-card--completada]="tarea.completada"
+    ↑ PROPERTY BINDING de clase CSS condicional.
+       Los [] indican que el valor es una expresión TypeScript (no un string).
+       Si tarea.completada es true → añade la clase 'task-card--completada'
+       Si tarea.completada es false → elimina esa clase
+
+    [class.task-card--alta]="tarea.prioridad === 'alta' && !tarea.completada"
+    ↑ Condición compuesta: solo añade el borde rojo si es alta prioridad
+       Y además no está completada (las completadas tienen opacidad reducida).
+
+    ALTERNATIVA con [ngClass] (más flexible pero más verboso):
+    [ngClass]="{
+      'task-card--completada': tarea.completada,
+      'task-card--alta': tarea.prioridad === 'alta' && !tarea.completada
+    }"
+
+    REGLA: usa [class.xxx] para una clase, [ngClass] para múltiples condiciones.
+  -->
+
+  <!-- ============================================================
+       CABECERA: prioridad + estado
+       ============================================================ -->
+  <div class="task-card__header">
+
+    <div class="task-card__priority-badge">
+      {{ tarea.prioridad | prioridad }}
+      <!--
+        {{ tarea.prioridad | prioridad }}
+        ↑ INTERPOLACIÓN con PIPE.
+           tarea.prioridad → 'alta', 'media' o 'baja' (string del modelo)
+           | prioridad → aplica nuestro PrioridadPipe personalizado
+           Resultado: '🔴 Alta', '🟡 Media' o '🟢 Baja'
+
+           Los pipes transforman datos para mostrarlos.
+           No modifican el dato original, solo cambian cómo se muestra.
+           El valor de tarea.prioridad sigue siendo 'alta' en el modelo.
+      -->
+    </div>
+
+    <div class="task-card__estado"
+         [class.task-card__estado--completada]="tarea.estado === 'completada'"
+         [class.task-card__estado--progreso]="tarea.estado === 'en-progreso'">
+      {{ tarea.estado | titlecase }}
+      <!--
+        | titlecase → pipe BUILT-IN de Angular (incluido en CommonModule).
+        'pendiente'   → 'Pendiente'
+        'en-progreso' → 'En-Progreso'
+        'completada'  → 'Completada'
+
+        Pipes built-in más usados:
+        | date:'dd/MM/yyyy'  → formatea fechas
+        | currency:'EUR'     → formatea moneda
+        | number:'1.2-2'     → formatea números
+        | uppercase          → todo en mayúsculas
+        | lowercase          → todo en minúsculas
+        | titlecase          → Primera Letra En Mayúscula
+        | slice:0:50         → recorta strings o arrays
+        | async              → desuscribe Observables automáticamente
+        | json               → muestra objetos como JSON (útil para debug)
+      -->
+    </div>
+
+  </div>
+
+  <!-- ============================================================
+       CUERPO: título + descripción + etiquetas
+       ============================================================ -->
+  <div class="task-card__body">
+
+    <h3 class="task-card__titulo"
+        [class.task-card__titulo--tachado]="tarea.completada">
+      {{ tarea.titulo }}
+      <!--
+        {{ tarea.titulo }} → interpolación simple.
+        Angular convierte el valor a string y lo inserta en el DOM.
+        Equivalente en JavaScript puro: element.textContent = tarea.titulo
+
+        IMPORTANTE: Angular ESCAPA automáticamente el HTML.
+        Si tarea.titulo = '<script>alert("xss")</script>'
+        Angular lo mostrará como texto, no lo ejecutará.
+        Esto previene ataques XSS (Cross-Site Scripting).
+      -->
+    </h3>
+
+    <p class="task-card__descripcion">{{ tarea.descripcion }}</p>
+
+    @if (tarea.etiquetas.length > 0) {
+      <!--
+        @if — CONTROL DE FLUJO CONDICIONAL (Angular 17+)
+        Solo renderiza el bloque si hay etiquetas.
+
+        ANTES (Angular < 17) con *ngIf:
+        <div *ngIf="tarea.etiquetas.length > 0" class="task-card__etiquetas">
+
+        AHORA (Angular 17+) con @if:
+        @if (tarea.etiquetas.length > 0) {
+          <div class="task-card__etiquetas">
+
+        Ventajas del nuevo @if:
+        - Más legible (similar a if en TypeScript)
+        - Soporte nativo de @else y @else if
+        - Mejor rendimiento (no usa directivas estructurales)
+        - No necesita <ng-container> para condiciones sin elemento wrapper
+      -->
+      <div class="task-card__etiquetas">
+        @for (etiqueta of tarea.etiquetas; track etiqueta) {
+          <!--
+            @for — CONTROL DE FLUJO ITERATIVO (Angular 17+)
+            Reemplaza *ngFor. Itera el array de etiquetas.
+
+            ANTES (Angular < 17) con *ngFor:
+            <span *ngFor="let etiqueta of tarea.etiquetas" ...>
+
+            AHORA (Angular 17+) con @for:
+            @for (etiqueta of tarea.etiquetas; track etiqueta) {
+
+            'track etiqueta':
+            ↑ OBLIGATORIO en @for. Le dice a Angular cómo identificar
+               cada elemento para optimizar el re-renderizado del DOM.
+               Si los elementos son strings únicos → track el propio valor.
+               Si los elementos son objetos con id → track item.id
+
+               Sin track: Angular re-renderiza TODOS los elementos al cambiar.
+               Con track: Angular solo actualiza los elementos que cambiaron.
+
+            Variables especiales disponibles dentro de @for:
+            $index  → índice actual (0, 1, 2...)
+            $first  → true si es el primer elemento
+            $last   → true si es el último elemento
+            $even   → true si el índice es par
+            $odd    → true si el índice es impar
+            $count  → número total de elementos
+          -->
+          <span class="task-card__etiqueta">#{{ etiqueta }}</span>
+        }
+      </div>
+    }
+
+  </div>
+
+  <!-- ============================================================
+       PIE: fecha + vencimiento + botones de acción
+       ============================================================ -->
+  <div class="task-card__footer">
+
+    <span class="task-card__fecha">
+      🕐 {{ tarea.fechaCreacion | tiempoRelativo }}
+      <!--
+        | tiempoRelativo → nuestro pipe personalizado.
+        Convierte un objeto Date en texto relativo:
+        "hace 5 minutos", "ayer", "hace 3 días", etc.
+        Ver: src/app/pipes/prioridad.pipe.ts (clase TiempoRelativoPipe)
+      -->
+    </span>
+
+    @if (tarea.fechaVencimiento) {
+      <!--
+        tarea.fechaVencimiento es de tipo 'Date | undefined' en el modelo.
+        @if comprueba si tiene valor antes de mostrarlo.
+        Esto evita errores de "Cannot read property of undefined".
+
+        Dentro del @if, TypeScript sabe que fechaVencimiento es Date (no undefined).
+        Esto se llama "type narrowing" o "narrowing de tipos".
+      -->
+      <span class="task-card__vencimiento"
+            [class.task-card__vencimiento--urgente]="estaVencida()">
+        ⏰ {{ tarea.fechaVencimiento | date:'dd/MM' }}
+        <!--
+          | date:'dd/MM' → pipe built-in para formatear fechas.
+          'dd/MM' → '15/01' (día/mes sin año)
+          'dd/MM/yyyy' → '15/01/2024'
+          'shortDate' → '1/15/24' (formato americano)
+          'longDate' → 'January 15, 2024'
+
+          estaVencida() → método del componente (.ts).
+          Devuelve true si la fecha de vencimiento ya pasó.
+          Los () son necesarios porque es una llamada a función.
+        -->
+      </span>
+    }
+
+    <div class="task-card__actions">
+
+      <!-- BOTÓN: TOGGLE COMPLETADA -->
+      <button class="task-card__btn task-card__btn--toggle"
+              (click)="onToggle()"
+              [title]="tarea.completada ? 'Marcar pendiente' : 'Marcar completada'">
+        <!--
+          (click)="onToggle()"
+          ↑ EVENT BINDING: escucha el evento 'click' del DOM.
+             Los () en el atributo indican que es un evento.
+             Cuando el usuario hace clic → Angular llama a onToggle() en el .ts.
+
+             RESUMEN DE SINTAXIS:
+             [propiedad]="expresión"  → de TypeScript al DOM (property binding)
+             (evento)="método()"      → del DOM a TypeScript (event binding)
+             [(ngModel)]="propiedad"  → bidireccional (two-way binding)
+
+          [title]="tarea.completada ? 'Marcar pendiente' : 'Marcar completada'"
+          ↑ Property binding del atributo title (tooltip del navegador).
+             Operador ternario: condición ? valorSiTrue : valorSiFalse
+             El resultado cambia dinámicamente según el estado de la tarea.
+        -->
+        {{ tarea.completada ? '↩️' : '✅' }}
+        <!--
+          Operador ternario en interpolación:
+          Si completada → muestra '↩️' (deshacer)
+          Si no completada → muestra '✅' (completar)
+        -->
+      </button>
+
+      <!-- ENLACE: VER DETALLE -->
+      <a [routerLink]="['/tasks', tarea.id]"
+         class="task-card__btn task-card__btn--detail">
+        <!--
+          [routerLink]="['/tasks', tarea.id]"
+          ↑ Property binding de routerLink con un ARRAY.
+             Los [] indican que el valor es una expresión TypeScript.
+             El array genera la ruta: '/tasks/' + tarea.id
+             Si tarea.id = 42 → navega a '/tasks/42'
+
+             COMPARACIÓN:
+             routerLink="/tasks/42"         → ruta estática (string)
+             [routerLink]="'/tasks/' + id"  → concatenación (funciona pero feo)
+             [routerLink]="['/tasks', id]"  → array (forma idiomática Angular)
+
+             El array es la forma preferida porque es más legible y
+             Angular lo valida en tiempo de compilación.
+        -->
+        👁️
+      </a>
+
+      <!-- BOTÓN: ELIMINAR -->
+      <button class="task-card__btn task-card__btn--delete"
+              (click)="onEliminar()">
+        🗑️
+      </button>
+
+    </div>
+  </div>
+
+</div>
